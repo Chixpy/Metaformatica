@@ -8,6 +8,8 @@ uses
   SysUtils, CTypes, SDL3, ucMainEng;
 
 const
+  kProgVersion = '1.0';
+
   // Values for first run and initial config file.
   kHeight = 200;
   kWidth = kHeight * 4 div 3;
@@ -16,8 +18,8 @@ const
   kRender = '';
 
 var
-  SDLEng: cMainEng;
-  ProgName, IniName: String;
+  SDLEng : cMainEng;
+  ProgName, IniName : String;
 
 begin
   ProgName := ExtractFileName(ParamStr(0));
@@ -25,7 +27,7 @@ begin
   ChDir(ExtractFilePath(ParamStr(0)));
 
   // Seems to be a good practice with SDL3.
-  SDL_SetAppMetadata(PAnsiChar(ProgName), '1.0',
+  SDL_SetAppMetadata(PAnsiChar(ProgName), kProgVersion,
     PAnsiChar('com.chixpy.' + ProgName));
   SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_CREATOR_STRING, 'Chixpy');
   SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_COPYRIGHT_STRING,

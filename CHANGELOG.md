@@ -1,3 +1,10 @@
+## 2026-09-20 12:00
+
+- Updating to `CHXPas` last changes.
+- Fixed `StarField` sorting and removing not visible stars algorithm.
+- Added:
+  - `Simulation/Mitosis`
+
 ## 2026-09-08 15:54
 
 - Added `Videogame/Snake`.

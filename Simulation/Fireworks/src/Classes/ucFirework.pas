@@ -56,6 +56,8 @@ type
     function AddFirework(const aPos, aVel: TCHXVec3S; const aNSparks: Integer;
       const aRckColor, aSpkColor: TSDL_FColor): cFirework;
 
+    function TotalSparks: Integer;
+
     procedure UpdateAll(const Gravity: TCHXVec3S;
       const ProjX0, ProjY0, CamDst, FocLen: CFloat);
     procedure DrawAll(const Render: cCHXSDL3Renderer);
@@ -194,6 +196,15 @@ function cFireworkList.AddFirework(const aPos, aVel: TCHXVec3S;
 begin
   Result := cFirework.Create(aPos, aVel, aNSparks, aRckColor, aSpkColor);
   Self.Add(Result);
+end;
+
+function cFireworkList.TotalSparks: Integer;
+var
+  aFirework: cFirework;
+begin
+  Result := 0;
+  for aFirework in Self do
+    Result += aFirework.Sparks.Count;
 end;
 
 procedure cFireworkList.UpdateAll(const Gravity: TCHXVec3S;

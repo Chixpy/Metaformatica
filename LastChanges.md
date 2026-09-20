@@ -1,2 +1,4 @@
-- Added `Videogame/Snake`.
-- Adapting other projects to _CHXSDL3Engine_ changes.
+- Updating to `CHXPas` last changes.
+- Fixed `StarField` sorting and removing not visible stars algorithm.
+- Added:
+  - `Simulation/Mitosis`

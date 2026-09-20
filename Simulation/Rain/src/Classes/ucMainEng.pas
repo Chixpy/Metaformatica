@@ -141,20 +141,16 @@ begin
 end;
 
 procedure cMainEng.DrawHelp;
-var
-  CurrW, CurrH: Integer;
 begin
-  CurrW := Window.Width; CurrH := Window.Height;
-  Window.SetRenderSize(400, 400);
-  Render.SetDrawColor(1, 0, 1, 1);
-  Render.SetDrawColor(1, 0, 1, 1);
-  Render.DebugText(0, 0, '[ESC]: Exit');
-  Render.DebugText(0, 10, '[F1]: Toggle this help');
-  Render.DebugText(0, 20, '[F11]: Toggle FPS');
-  Render.DebugText(0, 30, '[F10]/[F12]: Dec/Inc FPS');
+  Window.PushRenderSize(Window.WindowWidth div 2, Window.WindowHeight div 2);
+  Render.PushDrawColor(1, 0, 1, 1);
+  Render.DebugText(0, 10, '[ESC]: Exit');
+  Render.DebugText(0, 20, '[F1]: Toggle this help');
+  Render.DebugText(0, 30, '[F11..F12]: Dec / Toggle / Inc FPS');
   Render.DebugText(0, 40, '[UP]/[DOWN]: Dec/Inc Gravity');
   Render.DebugText(0, 50, '[LEFT]/[RIGHT]: Rotate Wind');
-  Window.SetRenderSize(CurrW, CurrH);
+  Render.PopDrawColor;
+  Window.PopRenderSize;
 end;
 
 procedure cMainEng.HandleEvent(const aEvent : TSDL_Event;
@@ -164,34 +160,30 @@ begin
   if ExitProg or Handled then Exit;
 
   case aEvent.type_ of
-  SDL_EVENT_KEY_DOWN:
-  begin
-    Handled := True;
+    SDL_EVENT_KEY_DOWN:
+    begin
+      Handled := True;
 
-    case aEvent.key.key of
-      // SDLK_ESC, SDLK_F10, SDLK_F11, SDLK_F12:
-      //   Managed by cCHXSDLRenderer
-    SDLK_F1: ShowHelp := not ShowHelp;
+      case aEvent.key.key of
+        // SDLK_ESC, SDLK_F10, SDLK_F11, SDLK_F12:
+        //   Managed by cCHXSDLRenderer
+        SDLK_F1: ShowHelp := not ShowHelp;
 
-    SDLK_UP:
-      if Gravity.Y >= 0 then
-        Gravity.Y := 0
-      else
-        Gravity.Y += kGravityStep;
+        SDLK_UP:
+          if Gravity.Y >= 0 then
+            Gravity.Y := 0
+          else
+            Gravity.Y += kGravityStep;
+        SDLK_DOWN: Gravity.Y -= kGravityStep;
 
-    SDLK_DOWN: Gravity.Y -= kGravityStep;
+        SDLK_LEFT: Wind.RotateXZ(kWindRotationStep);
+        SDLK_RIGHT: Wind.RotateXZ(-kWindRotationStep);
 
-    SDLK_LEFT: Wind.RotateXZ(kWindRotationStep);
-
-    SDLK_RIGHT: Wind.RotateXZ(-kWindRotationStep);
-
-    otherwise // of aEvent.key.key
-      Handled := False;
+      otherwise
+        Handled := False;
+      end; // case aEvent.key.key of
     end;
-  end;
-  otherwise // of aEvent.type_
-    ;
-  end;
+  end; // case aEvent.type_ of
 end;
 
 end.

@@ -12,7 +12,7 @@ acceleration. Transparency can help too.
 
 In this program, actual 3D coordinates will be used as well as gravity
 and wind forces applied (using a _CHXPas_' `cCHXMover[x]` descendant). We can
-set a ground level were drops dissapear (and create a splash).
+set a ground level were drops create a splash and _dissapear_.
 
 The simplest way to make 3D perspective with deep sensation is dividing camera
 plane coordinates (in this example `X` and `Y`) by deep coordinate (`Z` here,
@@ -44,10 +44,15 @@ After this, don't forgive to translate (0,0) to the center of the screen.
 Some ideas, not sure if they are noticeable unless gravity is very small:
 
 - [X] **3D Wind**: Treat wind as and actual 3D force
-- [ ] **Walking**: We can add movement.
+- **Walking**: We can add movement.
 - [X] **Splash**: Draw a little splash when a drop hits de floor.
-- [ ] **Wet Floor**: Use a _SDLSurface_ as Floor. When an drop hits the floor,
+- **Wet Floor**: Use a _SDLSurface_ as Floor. When an drop hits the floor,
   add some "water color" to the "pixel" hit.
+
+### Versions
+
+1. Initial version.
+  1. Added 3D Wind and rotation.
 
 ## Compiling
 
@@ -106,10 +111,11 @@ By default some keys are assigned:
 - **[F11]**: Toggle FPS info.
 - **[F10]** / **[F12]**: Decrease / Increase FPS.
 - **[ESC]**: Exit the program.
-- **[UP]/[DOWN]**: Dec/Inc Gravity.
-- **[LEFT]/[RIGHT]**: Rotate Wind.
 
 In this program:
+
+- **[UP]/[DOWN]**: Dec/Inc Gravity.
+- **[LEFT]/[RIGHT]**: Rotate 3D Wind.
 
 ## Sources and more information
 

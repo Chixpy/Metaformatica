@@ -94,6 +94,8 @@ In this program:
 
 ## Sources and more information
 
+- https://www.wikipedia.org/
+  - [Snake (Videogame)](https://www.wikipedia.org/Snake_(Videogame))
 - `Nibbles.bas` by Rick Raddarz.
   - Q[uick] Basic - QB64. Text mode (80x50 grid on 80x25 mode), 10 Levels,
     2 Players.

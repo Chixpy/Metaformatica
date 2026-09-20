@@ -40,8 +40,6 @@ implementation
 procedure cMainEng.Setup;
 begin
   ShowFrameRate := True; ShowHelp := True;
-  // If we require a fixed logical size.
-  // Window.SetRenderSize(200, 200, SDL_LOGICAL_PRESENTATION_LETTERBOX);
 
 end;
 
@@ -57,26 +55,21 @@ end;
 
 procedure cMainEng.Draw;
 begin
-  Render.Clear(0, 0, 0);
-  Render.SetDrawColor(1, 1, 1);
+  Render.Clear(0.05);
+  Render.SetDrawColor(1);
 
   if ShowHelp then DrawHelp;
 end;
 
 procedure cMainEng.DrawHelp;
-var
-  CurrW, CurrH: Integer;
 begin
-  CurrW := Window.Width; CurrH := Window.Height;
-  Window.SetRenderSize(400, 400);
-
- Render.SetDrawColor(1, 0, 1, 1);
+  Window.PushRenderSize(Window.WindowWidth div 2, Window.WindowHeight div 2);
+  Render.PushDrawColor(1, 0, 1);
   Render.DebugText(0, 10, '[ESC]: Exit');
   Render.DebugText(0, 20, '[F1]: Toggle this help');
-  Render.DebugText(0, 30, '[F11]: Toggle FPS');
-  Render.DebugText(0, 40, '[F10]/[F12]: Dec/Inc FPS');
-
-  Window.SetRenderSize(CurrW, CurrH);
+  Render.DebugText(0, 30, '[F10-F12]: Dec / Toggle / Inc FPS');
+  Render.PopDrawColor;
+  Window.PopRenderSize;
 end;
 
 procedure cMainEng.HandleEvent(const aEvent : TSDL_Event;
@@ -90,17 +83,15 @@ begin
     begin
       Handled := True;
       case aEvent.key.key of
-        // SDLK_ESC, SDLK_F10, SDLK_F11, SDLK_F12:
-        //   Managed by cCHXSDLRenderer
+        // SDLK_ESC, SDLK_F10, SDLK_F11, SDLK_F12: Managed by cCHXSDLRenderer
+
         SDLK_F1: ShowHelp := not ShowHelp;
 
-      otherwise // of aEvent.key.key
+      otherwise
         Handled := False;
-      end;
+      end; // of case aEvent.key.key
     end;
-  otherwise // of aEvent.type_
-    ;
-  end;
+  end; // of case aEvent.type_
 end;
 
 end.

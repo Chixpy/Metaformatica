@@ -12,7 +12,8 @@ uses
   uc3DStar;
 
 const
-  kNStars = 100;
+  kNStars = 250;
+  kAngleInc = 0.03;
 
 type
 
@@ -75,7 +76,6 @@ var
   aStar: c3DStar;
 begin
   ShowFrameRate := True; ShowHelp := True;
-  //Window.SetRenderSize(200, 200, SDL_LOGICAL_PRESENTATION_LETTERBOX);
 
   StarList := c3DStarList.Create(True);
   StarList.Capacity := kNStars;
@@ -100,80 +100,80 @@ end;
 
 procedure cMainEng.Compute(var ExitProg : Boolean);
 var
-  Star1, Star2: c3DStar;
-  StarPos, aPos: Integer;
+  CurrStar, SortedStar: c3DStar;
+  CurrPos, SortedPos: Integer;
   Distances: Array of CFloat;
   StarDst: CFloat;
 begin
+  // All of this can be in a Starfield manager.
+
   StarList.UpdateAll(Speed, Window.Width div 2, Window.Height div 2,
     Window.Width);
 
-  // All of this can be in a Starfield manager.
+  // Reseting stars left behind camera
+  // Maybe we don't want reset stars until they past much more the camera.
+  // Doing big rotations will show that they disappear.
+  for CurrStar in StarList do
+    if CurrStar.PrevPos.Z <= 0 then InitStar(CurrStar, True);
 
   VisibleStars.Clear;
-  VisibleStars.Capacity := StarList.Count;
-  for Star1 in StarList do
+  if not DrawShapes then
   begin
+    VisibleStars.AddRange(StarList); // Only copy them, order not matters
+    Exit;
+  end;
 
-    // Maybe we don't want reset stars until they past much more the camera.
-    // Doing big rotations will show that they disappear.
-    if Star1.PrevPos.Z <= 0 then InitStar(Star1, True);
+  // Sorting stars by distance and removing hidden ones.
 
-    if DrawShapes then
+  VisibleStars.Capacity := StarList.Count; // Maybe only needed in setup
+  SetLength(Distances, StarList.Count);
+
+  // I think that this is faster than using Sort(IComparer<T>) as
+  //   it will calculate distances multiple times per star.
+  for CurrPos := 0 to (StarList.Count - 1) do
+  begin
+    CurrStar := StarList[CurrPos];
+    StarDst := CurrStar.CurrPos.GetSqrMag3D;
+
+    // Current star sorted position
+    SortedPos := 0;
+    while SortedPos < VisibleStars.Count do
     begin
-      // Sorting stars by distance and removing hidden ones.
-      StarPos := 0;
-      SetLength(Distances, 0); // Clears the array (?)
-      SetLength(Distances, StarList.Count);
-      StarDst := Star1.CurrPos.GetSqrMag3D;
-      while (StarPos >= 0) and (StarPos < VisibleStars.Count) do
+      if StarDst < Distances[SortedPos] then
+        Break; // Sorted position found
+
+      // Checking if current star is hidden by sorted star
+      SortedStar := VisibleStars[SortedPos];
+      if CurrStar.CurrProj.InDistanceXY(SortedStar.CurrProj,
+        Abs(CurrStar.CurrProj.Z - SortedStar.CurrProj.Z), True) then
       begin
-        // Testing if Star1 is hidded by current
-        if (Distances[StarPos] <  StarDst) then
-        begin
-          Star2 := VisibleStars[StarPos];
-          // `Z` stores the projection radius
-          if Star1.CurrProj.InDistanceXY(Star2.CurrProj,
-            Star1.CurrProj.Z - Star2.CurrProj.Z, True) then
-          begin
-            // Star2 hides Star1
-            StarPos := -1;
-          end
-          else // Continue
-            Inc(StarPos);
-        end
-
-        else // Test if next stars in the list are hidden by this one.
-
-        begin
-          aPos := StarPos;
-          while (aPos < VisibleStars.Count) do
-          begin
-            Star2 := VisibleStars[aPos];
-            if Star1.CurrProj.InDistanceXY(Star2.CurrProj,
-              Star1.CurrProj.Z - Star2.CurrProj.Z, True) then
-            begin
-              // Star1 hides Star 2
-              Delete(Distances, aPos, 1);
-              VisibleStars.Delete(aPos);
-            end
-            else
-              Inc(aPos);
-          end;
-        end;
+        SortedPos := -1;
+        Break; // while SortedPos < VisibleStars.Count do
       end;
 
-      if StarPos >= 0 then
-      begin
-        Insert(StarDst, Distances, StarPos);
-        VisibleStars.Insert(StarPos, Star1);
-      end;
-      // else susbtract 1 in VisibleStars.Capacity and Distances length.
-      // but its not needed.
-    end
-    else // if not drawing shapes
+      Inc(SortedPos);
+    end;
+
+    if SortedPos < 0 then // Current star is hidden
+      Continue; // for CurrPos := 0 to (StarList.Count - 1)
+
+    // Adding current star
+    Insert(StarDst, Distances, SortedPos);
+    VisibleStars.Insert(SortedPos, CurrStar);
+
+    // Removing stars hidden by current one
+    Inc(SortedPos);
+    while SortedPos < VisibleStars.Count do
     begin
-      VisibleStars.Add(Star1);
+      SortedStar := VisibleStars[SortedPos];
+      if CurrStar.CurrProj.InDistanceXY(SortedStar.CurrProj,
+        Abs(CurrStar.CurrProj.Z - SortedStar.CurrProj.Z), True) then
+      begin
+        Delete(Distances, SortedPos, 1);
+        VisibleStars.Delete(SortedPos);
+      end
+      else
+       Inc(SortedPos);
     end;
   end;
 end;
@@ -188,21 +188,20 @@ begin
 end;
 
 procedure cMainEng.DrawHelp;
-var
-  CurrW, CurrH: Integer;
 begin
-  CurrW := Window.Width; CurrH := Window.Height;
-  Window.SetRenderSize(400, 400);
-  Render.SetDrawColor(1, 0, 1, 1);
+  Window.PushRenderSize(Window.WindowWidth div 2, Window.WindowHeight div 2);
+  Render.PushDrawColor(1, 0, 1, 1);
+  Render.DebugTextF(0, 0, 'Stars: %d / %d Speed: %.4g',
+    [VisibleStars.Count, StarList.Count, Speed]);
   Render.DebugText(0, 10, '[ESC]: Exit');
   Render.DebugText(0, 20, '[F1]: Toggle this help');
-  Render.DebugText(0, 30, '[F11]: Toggle FPS');
-  Render.DebugText(0, 40, '[F10] / [F12]: Decrease / Increase FPS');
-  Render.DebugText(0, 50, '[Q] / [A]: Change speed');
-  Render.DebugText(0, 60, '[ARROWS]: Change direction');
-  Render.DebugText(0, 70, '[T]: Toggle trails');
-  Render.DebugText(0, 80, '[S]: Toggle shapes');
-  Window.SetRenderSize(CurrW, CurrH);
+  Render.DebugText(0, 30, '[F10..F12]: Decrease / Toggle / Increase FPS');
+  Render.DebugText(0, 40, '[A] / [Z]: Change speed');
+  Render.DebugText(0, 50, '[ARROWS]: Change direction');
+  Render.DebugText(0, 60, '[T]: Toggle trails');
+  Render.DebugText(0, 70, '[S]: Toggle shapes');
+  Render.PopdrawColor;
+  Window.PopRenderSize;
 end;
 
 procedure cMainEng.HandleEvent(const aEvent : TSDL_Event;
@@ -224,17 +223,14 @@ begin
 
         SDLK_S: DrawShapes := not DrawShapes;
 
-        SDLK_UP: StarList.RotateAllZY(-0.03);
+        SDLK_UP: StarList.RotateAllZY(-kAngleInc);
+        SDLK_DOWN: StarList.RotateAllZY(kAngleInc);
+        SDLK_LEFT: StarList.RotateAllXZ(-kAngleInc);
+        SDLK_RIGHT: StarList.RotateAllXZ(kAngleInc);
 
-        SDLK_DOWN: StarList.RotateAllZY(0.03);
+        SDLK_A: Speed := Speed + 1;
 
-        SDLK_LEFT: StarList.RotateAllXZ(-0.03);
-
-        SDLK_RIGHT: StarList.RotateAllXZ(0.03);
-
-        SDLK_Q: Speed := Speed + 1;
-
-        SDLK_A:
+        SDLK_Z:
           if Speed >= 1 then
             Speed := Speed - 1
           else
@@ -242,11 +238,9 @@ begin
 
       otherwise // of aEvent.key.key
         Handled := False;
-      end;
+      end; // case aEvent.key.key
     end;
-  otherwise // of aEvent.type_
-    ;
-  end;
+  end; // case aEvent.type_
 end;
 
 end.

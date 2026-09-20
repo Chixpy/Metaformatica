@@ -19,27 +19,28 @@ type
 
   c3DStar = class
   protected
-    FColor: TCHXVec3F; // if SDL3 unit is used: TSDL_FColor
-    FRadius: CFloat;
+    FColor : TCHXVec3F; // if SDL3 unit is used: TSDL_FColor
+    FRadius : CFloat;
 
-    procedure SetColor(const aValue: TCHXVec3F);
-    procedure SetRadius(const aValue: CFloat);
+    procedure SetColor(const aValue : TCHXVec3F);
+    procedure SetRadius(const aValue : CFloat);
 
   public
-    CurrPos, PrevPos: TCHXVec3F;
-    //< Current and previous star position.
-    CurrProj, PrevProj: TCHXVec3F;
+    CurrPos, PrevPos : TCHXVec3F;
+    {< Current and projection position and radius.
+     `Z` component stores radius.}
+    CurrProj, PrevProj : TCHXVec3F;
     {< Current and previous projection position and radius.
      `Z` component stores radius.}
 
-    property Radius: CFloat read FRadius write SetRadius;
-    property Color: TCHXVec3F read FColor write SetColor;
+    property Radius : CFloat read FRadius write SetRadius;
+    property Color : TCHXVec3F read FColor write SetColor;
 
-    constructor Create(const X: CFloat = 0; const Y: CFloat = 0;
-      const Z: CFloat = 0);
+    constructor Create(const X : CFloat = 0; const Y : CFloat = 0;
+      const Z : CFloat = 0);
 
-    procedure Init(const X, Y, Z: CFloat);
-    procedure Update(const Speed, ProjOffsetX, ProjOffsetY, FocLen: CFloat);
+    procedure Init(const X, Y, Z : CFloat);
+    procedure Update(const Speed, ProjOffsetX, ProjOffsetY, FocLen : CFloat);
     {< Update star position with speed in 'Z' direction, and
       calculates its current projection position on screen.
 
@@ -48,21 +49,21 @@ type
       @param(ProjOffsetY Vertical position of (0,0))
       @param(FocLen Focal Length. Usually screen width for 90º of FOV.)
     }
-    procedure Draw(const Render: cCHXSDL3Renderer;
-      const DrawShape, DrawTrail: Boolean);
+    procedure Draw(const Render : cCHXSDL3Renderer;
+      const DrawShape, DrawTrail : Boolean);
 
     destructor Destroy; override;
   end;
 
   c3DStarGenList = specialize TObjectList<c3DStar>;
   c3DStarList = class (c3DStarGenList)
-    constructor Create(const aOwnsObjects: Boolean);
+    constructor Create(const aOwnsObjects : Boolean);
 
-    procedure UpdateAll(const Speed, OffsetX, OffsetY, FocLen: CFloat);
-    procedure DrawAll(const Render: cCHXSDL3Renderer;
-      const DrawShape, DrawTrail: Boolean);
-    procedure RotateAllXZ(const aAngle: CFloat);
-    procedure RotateAllZY(const aAngle: CFloat);
+    procedure UpdateAll(const Speed, OffsetX, OffsetY, FocLen : CFloat);
+    procedure DrawAll(const Render : cCHXSDL3Renderer;
+      const DrawShape, DrawTrail : Boolean);
+    procedure RotateAllXZ(const aAngle : CFloat);
+    procedure RotateAllZY(const aAngle : CFloat);
 
     destructor Destroy; override;
   end;
@@ -70,18 +71,18 @@ type
 implementation
 
 { c3DStar }
-procedure c3DStar.SetColor(const aValue: TCHXVec3F);
+procedure c3DStar.SetColor(const aValue : TCHXVec3F);
 begin
   FColor.R := EnsureRange(aValue.R, 0, 1);
   FColor.G := EnsureRange(aValue.G, 0, 1);
   FColor.B := EnsureRange(aValue.B, 0, 1);
 end;
 
-procedure c3DStar.SetRadius(const aValue: CFloat);
+procedure c3DStar.SetRadius(const aValue : CFloat);
 begin
   FRadius := Abs(aValue);
 end;
-constructor c3DStar.Create(const X, Y, Z: CFloat);
+constructor c3DStar.Create(const X, Y, Z : CFloat);
 begin
   inherited Create;
   Init(X, Y, Z);
@@ -90,24 +91,25 @@ begin
   Color.Init3D(1, 1, 1);
 end;
 
-procedure c3DStar.Init(const X, Y, Z: CFloat);
+procedure c3DStar.Init(const X, Y, Z : CFloat);
 begin
   CurrPos.Init3D(X, Y, Z);
   PrevPos := CurrPos;
-  CurrProj.Init3D(0, 0, 0);
-  PrevProj := CurrProj;
+  CurrProj := CurrPos;
+  PrevProj := CurrPos;
 end;
 
-procedure c3DStar.Update(const Speed, ProjOffsetX, ProjOffsetY, FocLen: CFloat);
+procedure c3DStar.Update(const Speed, ProjOffsetX, ProjOffsetY,
+  FocLen : CFloat);
 var
-  FOVCons: CFloat;
+  FOVCons : CFloat;
 begin
   PrevPos := CurrPos;
   PrevProj := CurrProj;
 
   CurrPos.Z -= Speed;
 
-  if not IsZero(CurrPos.Z) then
+  if CurrPos.Z >= 0.1 then
   begin
     FOVCons := FocLen / CurrPos.Z;
     CurrProj.X := CurrPos.X * FOVCons + ProjOffsetX;
@@ -116,22 +118,22 @@ begin
   end
   else
   begin
-    CurrProj.Z := 0;
+    CurrProj.Z := -0.001;
   end;
 end;
 
-procedure c3DStar.Draw(const Render: cCHXSDL3Renderer;
-  const DrawShape, DrawTrail: Boolean);
+procedure c3DStar.Draw(const Render : cCHXSDL3Renderer;
+  const DrawShape, DrawTrail : Boolean);
 begin
   // Don't draw stars behind camera, altougth it can be visible...
-  if CurrPos.Z < 0 then Exit;
+  if CurrPos.Z <= 0 then Exit;
 
-  if DrawTrail and (PrevProj.Z <> 0) then
+  if DrawTrail and (PrevProj.Z > 0) then
   begin
     if DrawShape then
     begin
       // ToDo: Draw a beautiful gradient transparent trail.
-      //   with RenderGeometryRaw
+      //   with RenderGeometryRaw.. or Quad
       Render.SetDrawColor(Color.R, Color.G, Color.B, 0.5);
       Render.Line(PrevProj.X, PrevProj.Y, CurrProj.X, CurrProj.Y);
     end
@@ -144,8 +146,7 @@ begin
 
   Render.SetDrawColor(Color.R, Color.G, Color.B);
   if DrawShape then
-    // Drawing border to show removing hiden stars.
-    Render.CircleBorder(CurrProj.X, CurrProj.Y, CurrProj.Z)
+    Render.CircleFilled(CurrProj.X, CurrProj.Y, CurrProj.Z)
   else
     Render.Point(CurrProj.X, CurrProj.Y);
 end;
@@ -156,35 +157,36 @@ begin
 end;
 
 { c3DStarList }
-constructor c3DStarList.Create(const aOwnsObjects: Boolean);
+constructor c3DStarList.Create(const aOwnsObjects : Boolean);
 begin
   inherited Create(aOwnsObjects);
 end;
 
-procedure c3DStarList.UpdateAll(const Speed, OffsetX, OffsetY, FocLen: CFloat);
+procedure c3DStarList.UpdateAll(const Speed, OffsetX, OffsetY,
+  FocLen : CFloat);
 var
-  aStar: c3DStar;
+  aStar : c3DStar;
 begin
   for aStar in Self do
     aStar.Update(Speed, OffsetX, OffsetY, FocLen);
 end;
 
-procedure c3DStarList.DrawAll(const Render: cCHXSDL3Renderer;
-        const DrawShape, DrawTrail: Boolean);
+procedure c3DStarList.DrawAll(const Render : cCHXSDL3Renderer;
+  const DrawShape, DrawTrail : Boolean);
 var
-  i: Integer;
+  i : Integer;
 begin
   // Draw backwards
   for i := (Count - 1) downto 0 do
     Items[i].Draw(Render, DrawShape, DrawTrail);
 end;
 
-procedure c3DStarList.RotateAllXZ(const aAngle: CFloat);
+procedure c3DStarList.RotateAllXZ(const aAngle : CFloat);
 var
-  aStar: c3DStar;
-  TempX, aSin, aCos: CFloat;
+  aStar : c3DStar;
+  TempX, aSin, aCos : CFloat;
 begin
-  // for aStar in Self do
+  // for aStar in Self do // Calculates same sine and cosine every time
   //   aStar.RotateXZ(aAngle)
 
   SinCos(aAngle, aSin, aCos);
@@ -196,12 +198,12 @@ begin
   end;
 end;
 
-procedure c3DStarList.RotateAllZY(const aAngle: CFloat);
+procedure c3DStarList.RotateAllZY(const aAngle : CFloat);
 var
-  aStar: c3DStar;
-  TempZ, aSin, aCos: CFloat;
+  aStar : c3DStar;
+  TempZ, aSin, aCos : CFloat;
 begin
-  // for aStar in Self do
+  // for aStar in Self do // Calculates same sine and cosine every time
   //   aStar.RotateZY(aAngle)
 
   SinCos(aAngle, aSin, aCos);

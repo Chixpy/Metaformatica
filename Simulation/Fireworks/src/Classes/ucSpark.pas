@@ -14,7 +14,7 @@ uses
   uCHXSDL3TypeHelpers, ucCHXSDL3Renderer;
 const
   kSparkFade = 0.1;
-  
+
 type
 
 { cSpark }

@@ -1,8 +1,16 @@
-<Little description>
+<!-- Little description -->
 
 ## Information
 
-<More detailed description>
+<!-- More detailed description -->
+
+### Variants and improvements
+
+<!-- Posibles improvements -->
+
+### Version log
+
+1. Initial program.
 
 ## Compiling
 
@@ -35,7 +43,7 @@ the project.
 Both script files simply do the following:
 
 1. Change to script directory.
-2. Create FPC output directories (defined in `fp.cfg`):
+2. Create FPC output directories (defined in `fpMeta.cfg`):
   - `bin` for executable.
   - `../../../0Common/lib` for libraries (`.o`, `.ppu`).
 3. Change to `{MainProg}.pas` directory.
@@ -44,7 +52,7 @@ Both script files simply do the following:
 
 So,
 
-- FPC parameters can be passed to scripts to add or override `fp.cfg` ones.
+- FPC parameters can be passed to scripts to add or override `fpMeta.cfg` ones.
 - Parameter `-dRELEASE` generates a smart linked, stripped and optimized
   executable. By default, debug one will be created with debug info, error
   checking fallback and `heaptrc` unit for memory leaks.
@@ -63,10 +71,12 @@ By default some keys are assigned:
 
 - **[ESC]**: Exit the program.
 - **[F1]**: Toggle help text inside of the program.
-- **[F11]**: Toggle FPS info.
-- **[F10]** / **[F12]**: Decrease / Increase FPS.
+- **[F10..F12]**: Decrease / Toggle / Increase FPS.
 
 In this program:
 
+<!-- Keys for the program -->
+
 ## Sources and more information
 
+<!-- What the tin says -->

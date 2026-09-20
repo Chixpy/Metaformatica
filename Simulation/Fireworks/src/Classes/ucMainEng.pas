@@ -15,7 +15,7 @@ uses
   ucFirework;
 
 const
-  kCameraDst = 100;
+  kCameraDst = 200;
   kGravity = 1;
   kAngleStep = 0.03;
 
@@ -42,7 +42,7 @@ type
 
     // Axis
     // Actually this must be done with a Matrix, linear transf. etc.
-    ProjX0, ProjY0, FocLen: CFloat;
+    X0Axis, Y0Axis, FocLen: CFloat;
     XAxis, YAxis, ZAxis: TCHXVec3S;
   end;
 
@@ -53,15 +53,13 @@ implementation
 procedure cMainEng.Setup;
 begin
   ShowFrameRate := True; ShowHelp := True;
-  // If we require a fixed logical size.
-  // Window.SetRenderSize(200, 200, SDL_LOGICAL_PRESENTATION_LETTERBOX);
 
   Fireworks := cFireworkList.Create(True);
   Gravity.Init3D(0, -kGravity, 0);
 
   // This must be changed to Compute if Logical Render Size changes
-  ProjX0 := Window.Width * 0.5;
-  ProjY0 := Window.Height * 0.75;
+  X0Axis := Window.Width * 0.5;
+  Y0Axis := Window.Height * 0.9;
   FocLen := Window.Width; // 90º
 
   XAxis.Init3D(5, 0, 0);
@@ -78,13 +76,13 @@ procedure cMainEng.Compute(var ExitProg : Boolean);
 begin
   // Nearly all is handled by Fireworks list as is actually a manager more
   // than a simple list.
-  Fireworks.UpdateAll(Gravity, ProjX0, ProjY0, kCameraDst, FocLen);
+  Fireworks.UpdateAll(Gravity, X0Axis, Y0Axis, kCameraDst, FocLen);
 end;
 
 procedure cMainEng.Draw;
 var
   FOVCons: CFloat;
-  X0, Y0, X1, Y1: CFloat;
+  X1, Y1: CFloat;
 begin
   Render.Clear(0.1);
   Render.SetDrawColor(1, 1, 1);
@@ -96,37 +94,35 @@ begin
 
   FOVCons := FocLen / kCameraDst;
 
-  X1 := XAxis.X * FOVCons + ProjX0;
-  Y1 := -XAxis.Y * FOVCons + ProjY0;
-  Render.Line(ProjX0, ProjY0, X1, Y1);
+  X1 := XAxis.X * FOVCons + X0Axis;
+  Y1 := -XAxis.Y * FOVCons + Y0Axis;
+  Render.Line(X0Axis, Y0Axis, X1, Y1);
 
-  X1 := ZAxis.X * FOVCons + ProjX0;
-  Y1 := -ZAxis.Y * FOVCons + ProjY0;
-  Render.Line(ProjX0, ProjY0, X1, Y1);
+  X1 := ZAxis.X * FOVCons + X0Axis;
+  Y1 := -ZAxis.Y * FOVCons + Y0Axis;
+  Render.Line(X0Axis, Y0Axis, X1, Y1);
 
   Render.SetDrawColor(0, 1, 0); // Y in green
-  X1 := YAxis.X * FOVCons + ProjX0;
-  Y1 := -YAxis.Y * FOVCons + ProjY0;
-  Render.Line(ProjX0, ProjY0, X1, Y1);
+  X1 := YAxis.X * FOVCons + X0Axis;
+  Y1 := -YAxis.Y * FOVCons + Y0Axis;
+  Render.Line(X0Axis, Y0Axis, X1, Y1);
 
   if ShowHelp then DrawHelp;
 end;
 
 procedure cMainEng.DrawHelp;
-var
-  CurrW, CurrH: Integer;
 begin
-  CurrW := Window.Width; CurrH := Window.Height;
-  Window.SetRenderSize(400, 400);
-  Render.SetDrawColor(1, 0, 1, 1);
+  Window.PushRenderSize(Window.WindowWidth div 2, Window.WindowHeight div 2);
+  Render.PushDrawColor(1, 0, 1, 1);
+  Render.DebugTextF(0, 0, 'Fireworks: %d Sparks: %d',
+    [Fireworks.Count, Fireworks.TotalSparks]);
   Render.DebugText(0, 10, '[ESC]: Exit');
   Render.DebugText(0, 20, '[F1]: Toggle this help');
-  Render.DebugText(0, 30, '[F11]: Toggle FPS');
-  Render.DebugText(0, 40, '[F10]/[F12]: Dec/Inc FPS');
-  Render.DebugText(0, 50, '[SPACE]: Add Firework');
-  Render.DebugText(0, 60, '[ARROWS]: Move camera');
-
-  Window.SetRenderSize(CurrW, CurrH);
+  Render.DebugText(0, 30, '[F10..F12]: Dec/Toggle/Inc FPS');
+  Render.DebugText(0, 40, '[SPACE]: Add Firework');
+  Render.DebugText(0, 50, '[ARROWS]: Move camera');
+  Render.PopDrawColor;
+  Window.PopRenderSize;
 end;
 
 procedure cMainEng.HandleEvent(const aEvent : TSDL_Event;
@@ -142,18 +138,18 @@ begin
     begin
       Handled := True;
       case aEvent.key.key of
-        // SDLK_ESC, SDLK_F10, SDLK_F11, SDLK_F12:
-        //   Managed by cCHXSDLRenderer
+        // SDLK_ESC, SDLK_F10, SDLK_F11, SDLK_F12: Managed by cCHXSDLRenderer
+
         SDLK_F1: ShowHelp := not ShowHelp;
 
         SDLK_SPACE:
         begin
-          aPoint.InitRandomXZ(-kCameraDst * 0.5, kCameraDst * 0.5,
-            -kCameraDst * 0.5, kCameraDst * 0.5);
+          aPoint.InitRandomXZ(-kCameraDst * 0.25, kCameraDst * 0.25,
+            -kCameraDst * 0.25, kCameraDst * 0.25);
           Fireworks.AddFirework(
             aPoint, // Origin
             -Gravity * (10 + Random * Ln(kCameraDst)), // Initial velocity
-            RandomRange(25, 76), // Number of sparks
+            RandomRange(25, 100), // Number of sparks
             SDLFColorFastHUE(Random), // Rocket color
             SDLFColorFastHUE(Random)); // Spark color
         end;
@@ -198,13 +194,11 @@ begin
           ZAxis.RotateXZ(-kAngleStep);
         end;
 
-      otherwise // of aEvent.key.key
+      otherwise
         Handled := False;
-      end;
+      end; // case aEvent.key.key
     end;
-  otherwise // of aEvent.type_
-    ;
-  end;
+  end;//case aEvent.type_
 end;
 
 end.

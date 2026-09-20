@@ -9,9 +9,8 @@ This simulation is made projecting 3D points (or shapes) while they _move_
 towards the Camera, instead _moving_ the camera. Tecnically, is usual in 3D
 that camera never _moves_, it's the world who moves instead.
 
-To keep no end sensation, not visible anymore _stars_ (ones behind the camera
-and ones which are out of the screen) will be moved to be visible at huge
-distance again.
+To keep no end sensation, not visible anymore _stars_ (ones behind the camera)
+will be moved to be visible at huge distance again.
 
 The simplest way to make 3D perspective with deep sensation is dividing camera
 plane coordinates (in this example `X` and `Y`) by deep coordinate (`Z` here,
@@ -25,7 +24,7 @@ Y' := Y / Z * j;
 `k` and `j` constants can be define erroneously as "the size on the screen
 of 1 unit at 1 unit of distance (horizontally and vertically)" or
 correctly as Focal Lengths. They are FOV related. If screen pixels are square,
-both are equal and  a value of `Window.RenderWidth` means 90º of FOV.
+both are equal and a value of `Window.RenderWidth` means 90º of FOV.
 
 More advanced methods include perspective correction, aspect ratio (pixel and
 screen ones), rotation and orientation of the camera (to know what is _up_
@@ -47,15 +46,17 @@ them add more complexity and computations to the base algorithm:
   remove not visible _stars_, a going backwards algorithm must be adapted. Or
   simply don't let going backwards.
 - [x] **Change direction**: Changing Camera position vertically or horizontally
-  (by shifting all _stars_), althought physically possible, maybe is not
-  satisfactory because it's expected to rotate (and then rotate al _stars_).
-- [ ] **Star movement**: _Stars_ can have movement by themselves, as in
-  reallity. But may be it not noticeable.
-- [x] **Colors**: Obvious, to add variety to the stars.
+  (by shifting all _stars_), althought physically possible in space, maybe is
+  not satisfactory because it's expected to rotate (and then rotate al
+  _stars_).
+- **Star movement**: _Stars_ can have movement by themselves, as in
+  reality. But may be it not noticeable.
+- **Colors**: Obvious, to add variety to the stars.
   - No Doppler effect involved. It will be cumbersome.
-  - If a _star_ overlaps other in same screen coordinates... teorically, We
-    need to know who is closest to the camera. With no-size points it can be
-    ignored as they are small it only will last few frames.
+  - [x] If a _star_ overlaps other in same screen coordinates... teorically,
+    We need to know who is closest to the camera. With no-size points it can
+    be ignored as they are small it only will last few frames.
+  - [ ] Darker color proportional with distance. 
 - [x] **Size** (and shape): Define a size of the _stars_ and shape, usually a
   circle but it can be anything, a geometric star or a cow^2.
   - Giving a size means that _stars_ grow as we aproach them. Overlaping and
@@ -63,24 +64,32 @@ them add more complexity and computations to the base algorithm:
     by distance is required, then draw from far to near.
     - With Circle, Rect and spherical cows (and maybe Regular Polygon and
       ellipse too) can be easy to optimize by removing _stars_ totally hidded
-      by others. A _QuadTree_ can be usefull here too.
+      by others. A _QuadTree_ can be usefull here too
     - Giving another shape, searching totally hidded _stars_ can be complex.
   - Testing for _stars_ out of screen must be done with projected shape as a
-    whole.
-- [-] **Trails**: Adding trails increases speed sensation.
+    whole, but changing direction will be empty space.
+- **Trails**: Adding trails increases speed sensation.
   - Initially it is easy, with simple points we can keep previous position and
     draw a line from it to current position.
     - Alpha for the can be used, ideally gradient, having same quirks as
       colors wich can be ignored in this case.
     - For a line with gradient alpha, a custom drawing function must be created.
-  - With _stars_ with size, we need to sort the _stars_ **AND** _Trails_,
+  - With _stars_ with size, we need to sort the _stars_ **AND** _Trails_.
     - The problem is that if a _star_ position is crossed by a trail.
       As it last for one frame, it can be ignored.
     - Trails there are no longer a simple lines, they are at least a
-      Quad(rilateral)
-  - A _star_ with trail can't be removed until both _star_ and trail is out
-    of the screen.
+      Quad(rilateral).
+    - Other aproach is draw all trails first then the stars, requiring
+      different draw functions.
+  - A _star_ with trail teorically can't be removed until both _star_ and
+    trail is out of the screen.
+- Use **Deltatime** but when framerate drops stars will be deleted
+  prematurely.
 
+## Versions
+
+1. Initial version
+  1. Fixed star sorting.
 
 ## Compiling
 

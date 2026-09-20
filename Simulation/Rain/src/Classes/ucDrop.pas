@@ -18,7 +18,7 @@ type
 
   cDrop = class (cCHXMoverS) // Single = CFloat
   {
-    Inherited properties and methods:
+    Inherited properties and methods for reference:
 
     - Mass, Position, Velocity, Acceleration, Force
     - procedure AddForce(aForce : TCHXVec3Type); Adds force / mass
@@ -36,13 +36,13 @@ type
 
     constructor Create(const X, Y, Z, aLen: CFloat);
 
+    destructor Destroy; override;
+
     procedure Init(const X, Y, Z, aLen: CFloat);
 
     procedure Update(const OffsetX, OffsetY, FloorY, FocLen: CFloat);
 
     procedure Draw(const Render: cCHXSDL3Renderer);
-
-    destructor Destroy; override;
   end;
 
   cDropGenList = specialize TObjectList<cDrop>;
@@ -63,6 +63,11 @@ begin
   Init(X, Y, Z, aLen);
 end;
 
+destructor cDrop.Destroy;
+begin
+  inherited Destroy;
+end;
+
 procedure cDrop.Init(const X, Y, Z, aLen: CFloat);
 begin
   Position.Init3D(X, Y, Z);
@@ -79,7 +84,7 @@ begin
   ApplyForce;
 
   // Div by zero and clipping plane
-  if Position.Z < 0.1 then
+  if Position.Z < 0.01 then
   begin
     Proj.Init3D(0, 0, 0);
     Exit;
@@ -107,11 +112,6 @@ begin
     Render.Line(Proj.X, Proj.Y - Proj.Z, Proj.X, Proj.Y)
   else
     Render.EllipseFilled(Proj.X, Proj.Y, Proj.Z * 0.5, Proj.Z * 0.2);
-end;
-
-destructor cDrop.Destroy;
-begin
-  inherited Destroy;
 end;
 
 { cDropList }

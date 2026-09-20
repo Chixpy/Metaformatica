@@ -10,7 +10,7 @@ Its simulation involves some physics and use of particles. A _rocket_ (or a cow)
 is launched and then explodes, launching multiple sparks (or spreading
 milk) in random directions and fade until disappear.
 
-They are represented in 3D and the camera be moved around the center.
+They are represented in 3D and the camera can be moved around the center.
 But there are not reference points, so can be confusing.
 
 ### Ideas and improvements
