@@ -8,6 +8,7 @@ interface
 uses
   SysUtils, Math, CTypes,
   SDL3,
+  uCHXMath,
   ucCHXSDL3Engine, uCHXSDL3TypeHelpers,
   uc3DStar;
 
@@ -108,7 +109,7 @@ begin
   // All of this can be in a Starfield manager.
 
   StarList.UpdateAll(Speed, Window.Width div 2, Window.Height div 2,
-    Window.Width);
+    FocalLengthV(Window.Height));
 
   // Reseting stars left behind camera
   // Maybe we don't want reset stars until they past much more the camera.
@@ -191,7 +192,7 @@ procedure cMainEng.DrawHelp;
 begin
   Window.PushRenderSize(Window.WindowWidth div 2, Window.WindowHeight div 2);
   Render.PushDrawColor(1, 0, 1, 1);
-  Render.DebugTextF(0, 0, 'Stars: %d / %d Speed: %.4g',
+  Render.DebugTextF(0, 0, 'Visible Stars: %d / %d Speed: %.4g',
     [VisibleStars.Count, StarList.Count, Speed]);
   Render.DebugText(0, 10, '[ESC]: Exit');
   Render.DebugText(0, 20, '[F1]: Toggle this help');

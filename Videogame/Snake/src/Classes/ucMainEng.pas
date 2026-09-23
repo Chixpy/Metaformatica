@@ -27,7 +27,7 @@ type
 
   cMainEng = class(cCHXSDL3Engine)
   protected
-    ShowHelp: Boolean;
+    ShowHelp : Boolean;
 
     procedure Setup; override; { It's abstract. }
     procedure Finish; override; { It's abstract. }
@@ -38,16 +38,16 @@ type
       var ExitProg : Boolean); override; { It's virtual. }
 
   public
-    ProgState: TProgState;
+    ProgState : TProgState;
 
-    Snake: cSnake;
-    Food: TSDL_Point;
-    HiScore: Integer;
+    Snake : cSnake;
+    Food : TSDL_Point;
+    HiScore : Integer;
 
-    GridOffSetX, GridOffSetY: CFloat;
-    CellSize: CFloat;
+    GridOffSetX, GridOffSetY : CFloat;
+    CellSize : CFloat;
 
-    WaitTime: Integer; // Time to wait between Lives
+    WaitTime : Integer; // Time to wait between Lives
 
     procedure InitGame;
     procedure InitSnake;
@@ -108,46 +108,46 @@ end;
 procedure cMainEng.Compute(var ExitProg : Boolean);
 begin
   case ProgState of
-  psTitle:
-  begin
-  end;
-
-  psPlaying:
-  begin
-    if Snake.IsDead and (WaitTime > 0) then
+    psTitle :
     begin
-      if WaitTime > FPSMng.LastFullTime then
-        WaitTime -= FPSMng.LastFullTime
-      else if Snake.Lives < 0 then
-        ProgState := psGameOver
-      else
-        InitSnake;
-      Exit;
     end;
 
-    Snake.Update(FPSMng.LastFullTime);
-
-    if (Snake.Head.X <= 0) or (Snake.Head.X >= (kGridW - 1))
-      or (Snake.Head.Y <= 0) or (Snake.Head.Y >= (kGridW - 1)) then
-      Snake.LoseLive;
-
-    if Snake.IsDead then
+    psPlaying :
     begin
-      WaitTime := 1000;
-      Exit;
+      if Snake.IsDead and (WaitTime > 0) then
+      begin
+        if WaitTime > FPSMng.LastFullTime then
+          WaitTime -= FPSMng.LastFullTime
+        else if Snake.Lives < 0 then
+          ProgState := psGameOver
+        else
+          InitSnake;
+        Exit;
+      end;
+
+      Snake.Update(FPSMng.LastFullTime);
+
+      if (Snake.Head.X <= 0) or (Snake.Head.X >= (kGridW - 1))
+        or (Snake.Head.Y <= 0) or (Snake.Head.Y >= (kGridW - 1)) then
+        Snake.LoseLive;
+
+      if Snake.IsDead then
+      begin
+        WaitTime := 1000;
+        Exit;
+      end;
+
+      if Snake.Head = Food then
+      begin
+        Snake.Eat(kInitSnakeSpeed - Snake.Speed + 1);
+        Food.InitRandom(1, kGridW - 1, 1, kGridH - 1);
+        // ToDo: Don't create over Snake's tail
+      end;
     end;
 
-    if Snake.Head = Food then
+    psGameOver :
     begin
-      Snake.Eat(kInitSnakeSpeed - Snake.Speed + 1);
-      Food.InitRandom(1, kGridW - 1, 1, kGridH - 1);
-      // ToDo: Don't create over Snake's tail
     end;
-  end;
-
-  psGameOver:
-  begin
-  end;
   end; // case ProgState
 end;
 

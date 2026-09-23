@@ -119,7 +119,7 @@ In this program:
 
 ## Sources and more information
 
-- **The Coding Train Challenge #{Seach}** by Daniel Shiffman
+- **The Coding Train Challenge #004** by Daniel Shiffman
   - http://codingtra.in - http://patreon.com/codingtrain
   - Video: https://youtu.be/KkyIDI6rQJI
   - Not actual 3D projection of drops. Drops are lines falling with Size and

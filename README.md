@@ -23,7 +23,6 @@ The basic directory structure of Metaformática is:
   - `bin/`: Final program directory.
     - `{Executable}`: Actual executable program (and dll).
     - `{OtherFolderOrFiles}`: Whatever executable needs to run.
-  - `lib/`: Where compiler will put compilation files.
   - `src/`: Source directory.
     - `{MainProgram}.pas` Main program(s) for compiling.
     - `fp.cfg`: FPC config file for easy compiling.
@@ -31,11 +30,14 @@ The basic directory structure of Metaformática is:
   - `res/`, `man/`, `doc/`: Compilation recurses, User manual, Documentation,
      &c; if exists.
 - `0Common/`: Submodules and common units.
+  - `lib/`: Where compiler will put compilation files (`.o`, `.ppu`).
   - `Units/`: Common units between programs but not in _CHXPas_ or other
     submodule.
-  - `CHXPas/`: _CHXPas_ repository as git submodule, where `cCHXSDL3Engine` 
+  - `CHXPas/`: _CHXPas_ repository as git submodule, where `cCHXSDL3Engine`
     actually is.
   - `SDL3/`: SDL3-for-Pascal submodule, used by `cCHXSDL3Engine`.
+- `0Docs/`: Files explaining some technics and algorithms (and some personal
+  thoughts). Mostly in Spanish.
 - `{Category}/{ProgramDir}/`: Actual programs directory, each in its own
   folder.
 

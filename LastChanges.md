@@ -1,4 +1,4 @@
-- Updating to `CHXPas` last changes.
-- Fixed `StarField` sorting and removing not visible stars algorithm.
-- Added:
-  - `Simulation/Mitosis`
+- Added `PathFinding/TravelRandom` and `PathFinding/TravelLexOrd`.
+- Added `0Docs/es/Permutaciones.md`.
+- Updating `README.md` where `lib` directory is created.
+- Fixing FOV and FocalLength in programs that show 3D projections.

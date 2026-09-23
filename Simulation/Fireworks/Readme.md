@@ -92,8 +92,7 @@ In this program:
 
 ## Sources and more information
 
-- The Coding Train Challenge #027 and #28?- Fireworks (2D and 3D)
+- **The Coding Train Challenge #027 - Fireworks (2D and 3D)**
   by Daniel Shiffman.
   - http://codingtra.in - http://patreon.com/codingtrain
   - Video of CTC #027: https://youtu.be/CKeyIbT3vXI
-  - Video of CTC #028: 

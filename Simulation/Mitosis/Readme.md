@@ -40,7 +40,7 @@ From main directory (where `build.sh` and `Build.bat` are):
 Dbl-Click over `Build.bat` or in command line:
 
 ```
-build
+Build
 ```
 
 On Windows, Free Pascal Compiler program is suposed to be in
@@ -56,7 +56,7 @@ the project.
 Both script files simply do the following:
 
 1. Change to script directory.
-2. Create FPC output directories (defined in `fp.cfg`):
+2. Create FPC output directories (defined in `fpMeta.cfg`):
   - `bin` for executable.
   - `../../../0Common/lib` for libraries (`.o`, `.ppu`).
 3. Change to `{MainProg}.pas` directory.
@@ -65,7 +65,7 @@ Both script files simply do the following:
 
 So,
 
-- FPC parameters can be passed to scripts to add or override `fp.cfg` ones.
+- FPC parameters can be passed to scripts to add or override `fpMeta.cfg` ones.
 - Parameter `-dRELEASE` generates a smart linked, stripped and optimized
   executable. By default, debug one will be created with debug info, error
   checking fallback and `heaptrc` unit for memory leaks.
@@ -92,7 +92,7 @@ In this program:
 
 ## Sources and more information
 
-- https://www.wikipedia.com/Mitosis
-- _The Coding Train Challenge_ #{SearchNumber} by Daniel Shiffman
+- Wikipedia article: [Mitosis](https://www.wikipedia.com/Mitosis).
+- **The Coding Train Challenge #006** by Daniel Shiffman.
   - http://codingtra.in - http://patreon.com/codingtrain
   - Video of the implementation: https://youtu.be/jxGS3fKPKJA

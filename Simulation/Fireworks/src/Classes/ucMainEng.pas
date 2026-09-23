@@ -10,7 +10,7 @@ interface
 uses
   SysUtils, Math, CTypes,
   SDL3,
-  utCHXVec3S,
+  uCHXMath, utCHXVec3S,
   ucCHXSDL3Engine, uCHXSDL3TypeHelpers,
   ucFirework;
 
@@ -60,11 +60,11 @@ begin
   // This must be changed to Compute if Logical Render Size changes
   X0Axis := Window.Width * 0.5;
   Y0Axis := Window.Height * 0.9;
-  FocLen := Window.Width; // 90º
+  FocLen := FocalLengthV(Window.Height);
 
-  XAxis.Init3D(5, 0, 0);
-  YAxis.Init3D(0, 5, 0);
-  ZAxis.Init3D(0, 0, 5);
+  XAxis.Init3D(10, 0, 0);
+  YAxis.Init3D(0, 10, 0);
+  ZAxis.Init3D(0, 0, 10);
 end;
 
 procedure cMainEng.Finish;
@@ -148,7 +148,7 @@ begin
             -kCameraDst * 0.25, kCameraDst * 0.25);
           Fireworks.AddFirework(
             aPoint, // Origin
-            -Gravity * (10 + Random * Ln(kCameraDst)), // Initial velocity
+            -Gravity * (15 + Random * Ln(kCameraDst)), // Initial velocity
             RandomRange(25, 100), // Number of sparks
             SDLFColorFastHUE(Random), // Rocket color
             SDLFColorFastHUE(Random)); // Spark color

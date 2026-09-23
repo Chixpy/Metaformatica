@@ -10,7 +10,7 @@ interface
 uses
   SysUtils, Math, CTypes,
   SDL3,
-  utCHXVec3S,
+  uCHXMath, utCHXVec3S,
   ucCHXSDL3Engine, uCHXSDL3TypeHelpers,
   ucDrop;
 
@@ -71,10 +71,9 @@ var
   Drop: cDrop;
 begin
   ShowFrameRate := True; ShowHelp := True;
-  // Window.SetRenderSize(200, 200, SDL_LOGICAL_PRESENTATION_LETTERBOX);
 
   // Focal Length
-  FocLen := Window.Width;
+  FocLen := FocalLengthV(Window.Height);
   XAxisPos := Window.Width div 2; YAxisPos := Window.Height div 2;
 
   Drops := cDropList.Create(True);

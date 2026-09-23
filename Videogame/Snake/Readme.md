@@ -24,7 +24,8 @@ basic premise. To say some:
 - Graphics from Text Mode to 3D Raytracing.
 - Freedom of movement instead a square grid, turning some angle the snake
   instead 90º of the grid.
-- Multiplayer, similar to cycles of TRON movie
+- Multiplayer, similar to cycles of TRON movie.
+- Keep track of hiscore between executions.
 
 ## Compiling
 
@@ -94,14 +95,14 @@ In this program:
 
 ## Sources and more information
 
-- https://www.wikipedia.org/
+- [Wikipedia](https://www.wikipedia.org/):
   - [Snake (Videogame)](https://www.wikipedia.org/Snake_(Videogame))
 - `Nibbles.bas` by Rick Raddarz.
   - Q[uick] Basic - QB64. Text mode (80x50 grid on 80x25 mode), 10 Levels,
     2 Players.
-  - Included with MS-DOS 5.0+. 
-- The Coding Train Challenge #003 - Snake Game by Daniel Shiffman.
-  - Processing
+  - Included with MS-DOS 5.0+.
+- **The Coding Train Challenge #003 - Snake Game** by Daniel Shiffman.
+  - Processing implementation.
   - http://codingtra.in - http://patreon.com/codingtrain
   - Video of implementation: https://youtu.be/AaGK-fj-BAM
-- The are huge amount of implementations outside there.
+- There are huge amount of implementations outside there.

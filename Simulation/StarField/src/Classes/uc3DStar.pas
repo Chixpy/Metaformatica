@@ -118,7 +118,7 @@ begin
   end
   else
   begin
-    CurrProj.Z := -0.001;
+    CurrProj.Z := -1;
   end;
 end;
 
@@ -126,9 +126,9 @@ procedure c3DStar.Draw(const Render : cCHXSDL3Renderer;
   const DrawShape, DrawTrail : Boolean);
 begin
   // Don't draw stars behind camera, altougth it can be visible...
-  if CurrPos.Z <= 0 then Exit;
+  if (CurrPos.Z <= 0) or (PrevProj.Z <= 0) then Exit;
 
-  if DrawTrail and (PrevProj.Z > 0) then
+  if DrawTrail  then
   begin
     if DrawShape then
     begin

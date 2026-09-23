@@ -158,10 +158,10 @@ In this program:
 
 ## Sources and more information
 
-- _The Coding Train Challenge_ #001 by Daniel Shiffman
+- **The Coding Train Challenge #001** by Daniel Shiffman
   - http://codingtra.in - http://patreon.com/codingtrain
   - Processing implementation.
   - Video implementing this: https://youtu.be/17WoOqgXsRM
   - Actual inspiration of this project and CHXSDL[2/3]Engine
-- _PcMania nº <unknown>_, Sección Metaformática, Pág. <unknown>.
+- **PcMania nº {Search}**, Sección Informagia, Pág. <unknown>.
   - Turbo Pascal implementation. No OOP.

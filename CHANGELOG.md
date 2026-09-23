@@ -1,3 +1,10 @@
+## 2026-09-23 21:31
+
+- Added `PathFinding/TravelRandom` and `PathFinding/TravelLexOrd`.
+- Added `0Docs/es/Permutaciones.md`.
+- Updating `README.md` where `lib` directory is created.
+- Fixing FOV and FocalLength in programs that show 3D projections.
+
 ## 2026-09-20 12:00
 
 - Updating to `CHXPas` last changes.
