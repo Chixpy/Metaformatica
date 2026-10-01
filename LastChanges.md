@@ -1,4 +1,3 @@
-- Added `PathFinding/TravelRandom` and `PathFinding/TravelLexOrd`.
-- Added `0Docs/es/Permutaciones.md`.
-- Updating `README.md` where `lib` directory is created.
-- Fixing FOV and FocalLength in programs that show 3D projections.
+- Ops, I didn't update `CHXPas` submodule in previous commit.
+- Added `0Docs/es/Proyección3D.md`, with some basic explanation about 3D
+  projections

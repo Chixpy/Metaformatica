@@ -181,7 +181,7 @@ ordenada de menor a mayor valor):
 5. **Inversión del sufijo**: Se invierte completamente el orden de los
   elementos de la lista a partir de la posición `i + 1` hasta el final.
 
-Tras estas operaciones, `OrderList` contiene el orden exacto de la siguiente
+Tras estas operaciones, `OrderList` contiene el orden de la siguiente
 permutación.
 
 Con este algoritmo se pueden optimizar las permutaciones inversa.

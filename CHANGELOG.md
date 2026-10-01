@@ -1,3 +1,9 @@
+## 2026-10-01 22:29
+
+- Ops, I didn't update `CHXPas` submodule in previous commit.
+- Added `0Docs/es/Proyección3D.md`, with some basic explanation about 3D
+  projections
+
 ## 2026-09-23 21:31
 
 - Added `PathFinding/TravelRandom` and `PathFinding/TravelLexOrd`.
