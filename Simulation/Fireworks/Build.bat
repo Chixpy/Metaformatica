@@ -8,7 +8,7 @@ mkdir ..\..\0Common\lib > nul
 
 cd src
 echo Compilando Fireworks...
-fpc @fpMeta.cfg Fireworks.pas %*
+fpc @FPCArgs.fpc Fireworks.pas %*
 set "ERRCOMP=!ERRORLEVEL!"
 
 popd

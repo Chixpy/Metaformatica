@@ -7,8 +7,8 @@ mkdir bin > nul
 mkdir ..\..\0Common\lib > nul
 
 cd src
-echo Compilando Mitosis...
-fpc @fpMeta.cfg Mitosis.pas %*
+echo Compiling Mitosis...
+fpc @FPCArgs.fpc Mitosis.pas %*
 set "ERRCOMP=!ERRORLEVEL!"
 
 popd

@@ -6,7 +6,7 @@ mkdir -p bin
 mkdir -p ../../0Common/lib
 
 cd src
-fpc @fpMeta.cfg Rain.pas $@
+fpc @FPCArgs.fpc Rain.pas $@
 ERRCOMP=$?
 
 popd > /dev/null

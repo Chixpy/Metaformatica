@@ -6,7 +6,7 @@ mkdir -p bin
 mkdir -p ../../0Common/lib
 
 cd src
-fpc @fpMeta.cfg TravelLexOrd.pas $@
+fpc @FPCArgs.fpc TravelLexOrd.pas $@
 ERRCOMP=$?
 
 popd > /dev/null

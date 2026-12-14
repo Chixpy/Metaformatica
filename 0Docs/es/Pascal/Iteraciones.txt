@@ -1,0 +1,140 @@
+===============================================================================
+                                 Iteraciones
+===============================================================================
+
+Pascal ofrece usa serie de sentencias de iteración:
+
+· [[for_to]] / [[for_downto]]
+· [[for_in]] (Delphi / FPC)
+· [[while]]
+· [[repeat]] o [[until]] (llamado de las dos formas)
+
+En este  documento  se comentarán  características  y particularidades  de  los
+distintos tipos de iteración. Resaltando el caso en el que tan solo se use  una
+variable contador como condición para repetir la iteración.
+
+==                 ==                 ==                 ==                  ==
+                                 Comportamiento
+===============================================================================
+
+== == == == [[for_to]] / [[for_downto]] == == == ==
+
+[[for_to/downto]]  es  peculiar  en  Pascal  y  en  FPC  tiene  las  siguientes
+características:
+
+· Solo se tiene como condición de salida que le contador llegue a un valor. Si
+  se quiere añadir otra condición ha de ser con [[if]] o [[case]] y [[break]].
+
+· No se puede cambiar el valor de la variable contador. Se pueden hacer trucos
+  sucios para cambiarla, pero para eso mejor usar [[while]].
+
+· [[step]] no es soportado por Free Pascal en su modo nativo. Es una extensión
+  de Delphi / Turbo Pascal. No es recomendable usarla.
+
+· El valor final sólo es calculado la primera vez que entra en el bucle. Es
+  decir, si está definido por una variable  u operación y ésta cambia de  valor
+  durante las iteraciones, el nuevo valor será ignorado por el [[for]].
+
+· La variable contador debe ser declarada localmente o ser absolutamente
+  global. No  puede  ser una  propiedad  o campo  de  una clase  o  //record//.
+  Tampoco declarada  en un  método, procedimiento o  función padre  del que  se
+  encuentra el bucle (aunque esto es más raro que pase).
+
+· Teóricamente, si no se entra al bucle o éste termina completamente, la
+  variable contador se  queda sin definir  (no se puede  asegurar el valor  que
+  tiene). Solo se asegura su valor si  se sale con [[goto]] o [[break]]. En  la
+  práctica:
+
+  · Si entra, la variable tiene el último valor con el que ha entrado al
+    bucle, **no es correcto** usarla de esa forma.
+  · Si ya tenía un valor y no entra en el bucle mantiene el valor, **tampoco
+    es correcto usarla así**.
+
+· Académicamente, el uso de [[break]] y [[continue]] está prohibido por ser
+  confusos y  son indicador  de que  es mejor  usar [[while]].  En la  práctica
+  ahorran un montón de anidaciones y código
+
+· A pesar de estas características, es posible eliminar elementos de una lista
+  o //array// a la que  se accede mediante el  contador si se recorre de  forma
+  inversa con [[for_downto]].
+
+· Como el valor de finalización se calcula solo al inicio, es posible añadir
+  elementos durante la iteración  y que pare al  final del tamaño original  sin
+  iterar sobre los nuevos.
+
+== == == == [[for_in]] == == == ==
+
+Si el valor del contador no se  usa y se quiere recorrer totalmente una  lista,
+array o conjunto  [[for_in]] es  más simple. Tan  solo tener  en cuenta que  no
+puede usarse si se cambia el órden o número de elementos de la lista.
+
+== == == == [[while]] == == == ==
+
+[[while]] ejecuta la  iteración mientras se cumpla  la condición, pudiendo  ser
+de cualquier tipo siendo evaluada antes de entrar y en cada iteración.
+
+· Es más laborioso, ya que hay que incrementar el contador y tener en cuenta
+  cuándo se realiza.
+
+· La necesidad de pasar por el la instrucción de incremento del contador suele
+  implicar  una mayor  anidación  de [[if]]  para  saltar  el código  hasta  el
+  incremento. La  solución alternativa  (usar  [[Goto]]) no  es mucho  mejor...
+
+  A no ser que se tenga  conocimiento de que [[continue]] (y [[break]])  dentro
+  de un bloque [[try_finally]]  ejecutan el bloque  [[finally]] y por tanto  se
+  puede poner la instrucción de incremento ahí.
+
+  ``{{pascal}}
+  while i < X do
+  begin
+    try
+      if <cond> then Continue;
+      (...)
+    finally
+      Inc(i); // Se ejecuta también con Continue
+    end;
+  end;
+  ``
+
+· Realiza la evaluación de la condición (p.e. [[List.Count - 1]]) en todas las
+  iteraciones. Por tanto, si se sabe que no va a cambiar no es lo más óptimo.
+
+· Si además de la variable contador se evalúa otra variable booleana (p.e.
+  [[Found]]), se puede tener en consideración el uso de [[for]] y [[break]]  si
+  es más sencillo ([[Break]] funciona con [[while]] también).
+
+· La posibilidad de poder no incrementar el contador, da la posibilidad de
+  borrar elementos de una lista que vamos a recorrer haciendo en orden:
+
+  ``{{pascal}}
+  if <cond> then Lista.Delete(i) else Inc(i);
+  ``
+
+== == == == [[repeat]] / [[until]] == == == ==
+
+Su principal  diferencia con  el resto  de iteraciones  es que  al realizar  la
+comprobación  de  la  condición  al  final  del  bloque  hace  que  se  ejecute
+obligatoriamente una vez.
+
+Esta  propiedad hace  que  tenga menos  uso  práctico,  y casi  inexistente  en
+aplicaciones GUI.
+
+En las  demás características  es equivalente  a [[while]],  excepto que  itera
+mientras no se cumpla la condición.
+
+==                 ==                 ==                 ==                  ==
+                       [[while]] o [[for]] con contador
+===============================================================================
+
+Conociendo los anteriores detalles hay que  valorar el uso [[while]] o  [[for]]
+caso por caso.
+
+También aclarar que  esto es para  un contador que  se incremente o  decremente
+que no  incremente [[while]],  cambiar a  modo  Delphi ([[step]])  o añadir  un
+totalmente ineficiente [[if (i mod x) = 0 then continue]].
+
+No hay que confundir una variable contador con una variable acumulador.
+
+[[for i := a to b do]] es equivalente a [[while InRange(i, a, b) do]] o lo  que
+es lo  mismo [[while (i >= a) and (i <= b) do]]  (con especial  atención a  los
+[[=]]) y por tanto si [[a = b]] la iteración se ejecuta una vez.

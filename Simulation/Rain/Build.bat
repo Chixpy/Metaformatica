@@ -7,8 +7,7 @@ mkdir bin > nul
 mkdir ..\..\0Common\lib > nul
 
 cd src
-echo Compilando Rain...
-fpc @fpMeta.cfg Rain.pas %*
+fpc @FPCArgs.fpc Rain.pas %*
 set "ERRCOMP=!ERRORLEVEL!"
 
 popd

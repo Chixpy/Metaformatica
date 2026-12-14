@@ -1,7 +1,7 @@
 unit uMiscUtils;
 interface
 uses
-  Math, SDL;
+  Math, SDL3;
 
 procedure GetCameraFocalLengths(const Renderer: PSDL_Renderer;
   const FovRads: Single; out FocLenX, FocLenY: Single);
@@ -16,8 +16,8 @@ procedure GetCameraFocalLengths(const Renderer: PSDL_Renderer;
 
 implementation
 
-procedure GetCameraFocalLengths(const Renderer: PSDL_Renderer; FovRads: Single;
-  out FocLenX, FocLenY: Single);
+procedure GetCameraFocalLengths(const Renderer: PSDL_Renderer;
+  const FovRads: Single; out FocLenX, FocLenY: Single);
 var
   LogicalW, LogicalH: Integer;
   Mode: TSDL_RendererLogicalPresentation;
@@ -38,3 +38,5 @@ begin
       FocLenX := FocLenY * (ScaleY / ScaleX); 
   end;
 end;
+
+end.

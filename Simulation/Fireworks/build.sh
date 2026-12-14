@@ -6,7 +6,7 @@ mkdir -p bin
 mkdir -p ../../0Common/lib
 
 cd src
-fpc @fpMeta.cfg Fireworks.pas $@
+fpc @FPCArgs.fpc Fireworks.pas $@
 ERRCOMP=$?
 
 popd > /dev/null

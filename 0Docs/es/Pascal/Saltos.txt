@@ -1,0 +1,75 @@
+===============================================================================
+                           Saltos Incondicionales
+                         Exit, Break, Continue, Goto
+===============================================================================
+
+Realmente, la  mayoría  de las  veces  se usan  con  alguna condición  ([[if]],
+[[case]])  antes de  su  uso.  Se  cosideran las  //instrucciones  prohibidas//
+(sobre todo [[Goto]]).
+
+Sin embargo, bien usadas, pueden  simplificar mucho el código evitando  grandes
+anidaciones dentro de iteraciones y funciones.
+
+<<{{Information}} try ... finally
+[[Exit]],  [[Break]]  y  [[Continue]] ejecutan  el  bloque  [[finally]]  si  se
+encuentran dentro de [[try]].
+>>
+
+· [[Exit]]: Ahorra infinidad de anidaciones en los métodos, sobre todo en la
+  comprobación de las precondiciones sin querer lanzar una excepción. Se  puede
+  asignar el resultado de una función directamente.
+
+· [[Break]]: Es el equivalente de [[Exit]] para las iteraciones y poder salir
+  abruptamente de ellas sin tener que anidar con [[if]] el resto del código  si
+  se cumple una condición  de salida. En los  [[for]] además mantiene el  valor
+  de la variable contador en ese momento.
+
+· [[Continue]]: Salta el resto del código de la iteración, vuelve a la
+  condición del loop. En los [[for]] incrementa además el valor de la  variable
+  contador. Para  obligar a  que se  realice el  incremento de  variable en  un
+  [[while]] al usar continue ha de hacerse dentro de un bloque [[try..finally]].
+
+  ``{{pascal}}
+  while x < 10 do
+  begin
+    try
+      if x = 5 then Continue;
+      [...]
+    finally
+      Inc(x);
+    end;
+  end;
+  ``
+
+· [[Goto]]: Es la gran demonizada. En Pascal, además es laboriosa su
+  declaración ([[label]]) y  con restricción en  su uso.  Es raro encotrar  una
+  situación en  la que su  uso simplifique  el código  y no sea  mejor usar  un
+  bloque [[try..finally]]:
+
+  ``{{pascal}}
+  while x < 10 do
+  begin
+    if x = 5 then goto fin;
+     [...]
+  fin:
+     Inc(x);
+  end;
+  ``
+
+  El úso más tangible sería salir  prematuramente de un [[case]], [[break]]  no
+  es equivalente al de  otros lenguajes de programación  (ya que saldría de  la
+  iteración de la que se encuentra el [[case]]):
+
+  ``{{pascal}}
+  case aVar of
+    1 :
+    begin
+      [...]
+      if X < 5 then goto endcase;
+      [...]
+    end
+  end;
+
+  endcase:
+  [...]
+  ``

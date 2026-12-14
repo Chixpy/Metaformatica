@@ -72,7 +72,7 @@ mkdir -p bin
 mkdir -p ../../0Common/lib
 
 cd src
-fpc @fpMeta.cfg ${PROYECTO}.pas \$@
+fpc @FPCArgs.fpc ${PROYECTO}.pas \$@
 ERRCOMP=\$?
 
 popd > /dev/null
@@ -93,15 +93,10 @@ mkdir bin > nul
 mkdir ..\..\0Common\lib > nul
 
 cd src
-echo Compilando ${PROYECTO}...
-fpc @fpMeta.cfg ${PROYECTO}.pas %*
+fpc @FPCArgs.fpc ${PROYECTO}.pas %*
 set "ERRCOMP=!ERRORLEVEL!"
 
 popd
 
 exit /b %ERRCOMP%
 EOF
-
-echo -e "\e[32m✅ ¡Proyecto '$PROYECTO' creado con éxito!\e[0m"
-echo "📂 Ubicación: $TARGET_DIR"
-echo "📄 Archivo principal: $TARGET_DIR/src/${PROYECTO}.pas"

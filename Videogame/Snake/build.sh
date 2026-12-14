@@ -6,7 +6,7 @@ mkdir -p bin
 mkdir -p ../../0Common/lib
 
 cd src
-fpc @fpMeta.cfg Snake.pas $@
+fpc @FPCArgs.fpc Snake.pas $@
 ERRCOMP=$?
 
 popd > /dev/null

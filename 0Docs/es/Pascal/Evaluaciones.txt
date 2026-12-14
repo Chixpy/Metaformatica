@@ -1,0 +1,20 @@
+===============================================================================
+                             Evaluaciones Lógicas
+===============================================================================
+
+FPC realiza las evaluaciones lógicas de forma corta:
+
+· [[A or B]], si [[A]] es //True//, no evalúa [[B]].
+· [[A and B]], si [[A]] es //False// no evalúa [[B]].
+
+Se  garantiza la  evaluzación  de izquierda  a  derecha.  A diferencia  de  las
+operaciones aritméticas, dónde no se garantiza.
+
+A  veces  la  negación  se   puede  simplificar  invirtiendo  la   comparación:
+[[not((A < 0) or (A >= 100))]] es equivalente  [[(A >= 0) and (A < 100)]] y  se
+reduce la evaluzación.
+
+**Álgebra de Boole**: [[not(A) or not(B)]] equivale a [[not( and B)]],
+
+Se puede forzar la evaluación completa en FPC con:
+[[{$PUSH} {$BOOLEVAL ON} ... {$POP}]]

@@ -4,16 +4,16 @@ Traveling Salesperson problem with random switch algorithm.
 
 ## Information
 
-_Traveling Salesperson problem_ consists in finding the sortest path to visit
-a number of cities (and sometimes come back to home included). Brute forcing
-the search will increase exponentially iterations and time to find the best
+_Traveling Salesperson problem_ consists in  finding the sortest path to  visit
+a number of cities  (and sometimes come back  to home included). Brute  forcing
+the search will  increase exponentially iterations  and time  to find the  best
 solution.
 
-In this aproach, the algorithm will switch the order of two cities in every
-iteration and test if new path is sorter than previous one. To be clear,
-next iteration is done over new path, not over best known path.
+In this aproach,  the algorithm will switch  the order of  two cities in  every
+iteration and test if new path is  sorter than previous one. To be clear,  next
+iteration is done over new path, not over best known path.
 
-It's an algorithm without ending condition not assuring to give the best
+It's an  algorithm  without ending  condition  not assuring  to  give the  best
 solution to the problem at any time.
 
 This program shows step by step how this algorithm works.
@@ -22,8 +22,8 @@ This program shows step by step how this algorithm works.
 
 - In actual programs using this algorithm must break the infinite loop
   defining the number of iterations or time expend in the loop.
-  - [x] In this program we can switch between do one iteration per frame
-    and do as many it can without disturbing frame rate.
+  - [x] In this program we can switch between do one iteration per frame and
+    do as many it can without disturbing frame rate.
 
 ### Version log
 
@@ -47,12 +47,11 @@ Dbl-Click over `Build.bat` or in command line:
 build
 ```
 
-On Windows, Free Pascal Compiler program is suposed to be in
-`PATH` enviroment variable and executable's folder must have _SDL3.dll_ (and
-other _.dll_ if needed) and be sure that they are for the compiled
-architecture (32/64bits).
+On Windows, Free Pascal Compiler program is suposed to be in `PATH`  enviroment
+variable and  executable's folder  must have  _SDL3.dll_ (and  other _.dll_  if
+needed) and be sure that they are for the compiled architecture (32/64bits).
 
-If Lazarus is used, maybe it's needed to add manually used units folders to
+If Lazarus is  used, maybe it's needed  to add manually  used units folders  to
 the project.
 
 ### Scripts, Parameters and Executable
@@ -60,26 +59,27 @@ the project.
 Both script files simply do the following:
 
 1. Change to script directory.
-2. Create FPC output directories (defined in `fpMeta.cfg`):
+2. Create FPC output directories (defined in `FPCArgs.fpc`):
   - `bin` for executable.
   - `../../../0Common/lib` for libraries (`.o`, `.ppu`).
 3. Change to `{MainProg}.pas` directory.
-4. Run `fpc @fpMeta.cfg {MainProg}.pas [OtherParameters]`.
+4. Run `fpc @FPCArgs.fpc {MainProg}.pas [OtherParameters]`.
 5. Return to initial directory.
 
 So,
 
-- FPC parameters can be passed to scripts to add or override `fpMeta.cfg` ones.
+- FPC parameters can be passed to scripts to add or override `FPCArgs.fpc` ones.
 - Parameter `-dRELEASE` generates a smart linked, stripped and optimized
   executable. By default, debug one will be created with debug info, error
   checking fallback and `heaptrc` unit for memory leaks.
 
-Executable program will be created in `bin/` directory. As said in _Compiling_,
-it need _at least_ find `SDL3.{dll|o}`. In Windows it's not common to have it
-in a system folder, so it needs a copy of `SDL3.dll` in executable's folder.
+Executable  program  will   be  created  in  `bin/`   directory.  As  said   in
+_Compiling_,  it need  _at  least_ find  `SDL3.{dll|o}`.  In Windows  it's  not
+common to have  it in  a system folder,  so it  needs a copy  of `SDL3.dll`  in
+executable's folder.
 
-Furthermore, executable will change its current directory to the directory
-where it resides to search external files if needed (own _SDL3Engine_ config
+Furthermore, executable  will change  its  current directory  to the  directory
+where it resides to  search external files  if needed (own _SDL3Engine_  config
 file for example).
 
 ## Usage

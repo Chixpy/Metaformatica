@@ -1,0 +1,83 @@
+===============================================================================
+                             Cálculos matemáticos
+===============================================================================
+
+En informática los cálculos matemáticos son esenciales para la gran mayoría  de
+programas.  Teniendo  conocimiento  interno   de  del  funcionamiento  de   los
+procesadores, el lenguaje utilizado y  su compilador algunos tipos de  cálculos
+que se pueden optimizar un poco y otros que se podrían usar en situaciones  muy
+específicas (o simplemente dejar que lo haga el compilador).
+
+Aquí hay algunas notas sobre  algunas optimizaciones simples..., si bien  **muy
+posiblememte FPC  (o el  compilador correspondiente)  las  haga por  sí solo  y
+mejor** si se activan las optimizaciones.
+
+Con lenguajes  interpretados, realmente  optimizar  operaciones matemáticas  no
+supondrán un incremento notable puesto que  el propio intérprete es más  pesado
+que las propias operaciones matemáticas... Posiblemente con una excepción:  las
+potencias, y sobre todo si no  está fuertemente tipado puesto que  posiblemente
+use la exponenciación de números flotantes sobre números enteros
+
+<<{{Information}} uCHXMath
+Puede que se haga referencia a constantes definidas en ^^uCHXMath^^{{https://github.com/Chixpy/CHXPas/blob/master/Units/uCHXMath.pas}}.
+>>
+
+==                 ==                 ==                 ==                  ==
+                           Precálculos constantes
+===============================================================================
+
+Esta  optimización  es  muy  simple,  dentro  de  una  operación  que  contenga
+operaciones  con  valores   constantes,  calcular   sus  resultados  de   forma
+anticipada. O dicho  de otra manera,  reducir el  número de valores  constantes
+dentro de una operación.
+
+:: Velocidad de operaciones
+:= De forma  básica,  el tiempo  de  ejecución de  las  operaciones de  números
+  enteros se puede cuantificar de la siguiente forma:
+
+  · Suma = 1
+  · Multiplicación ≈ 3-4
+  · Potencia,  depende  del  exponente  y además  si  es  entero  y  constante.
+    Y como es convertido en multiplicaciones y sumas.
+
+:= Teóricamente, según  estos datos  y  teniendo algún  operando constante,  se
+  podría decir que la multiplicación  𝑛 · 3 se podría desarrollar en  𝑛 + 𝑛 + 𝑛
+  para optimizarla.
+
+  Pero influyen otros factores, especialmente  la dependencia de resultados  en
+  procesadores  modernos,  que  hace  que sea  incluso  más  lento.  El  propio
+  compilador además podrá realizar mejores optimizaciones.
+
+  Para **𝑛 · 2**,  sí que  se podría  desarrollar  en **𝑛 + 𝑛**  pero se  suele
+  preferir  usar otra  optimización  para  esto  (aunque solo  es  válida  para
+  enteros positivos).
+
+:= Con las potencias, cambia  un poco el  panorama, pudiendo usar **𝑛 · 𝑛**  en
+  vez  de elevar  al  **cuadrado**.  Para  mayores potencias,  posiblemente  el
+  propio compilador se encargue de realizar las mejores optimizaciones.
+
+:: Dividir entre un valor constante no infinitesimal
+:= Cambiar  la división  por  la multiplicación  de  su  valor inverso  (o  una
+  constante que sea su inversa):
+
+  ½ → 0.5 | 1 / 𝜋 → [[KInvPi]] | ⅓ → ⅓ (porque 0,3̂)
+
+:: Comprobar la paridad
+:= ¡Existe la función  interna [[Odd]]!  Siempre se suelen  usar otros  métodos
+  como [[mod 2]] o [[and 1]].
+
+:: Tener en consideración el orden de las operaciones
+:= A veces se pueden  evitar overflows si se  divide antes de multiplicar,  por
+  ejemplo.
+
+:: Comparar distancias
+:= No hace  falta hacer  la raíz  cuadrada,  solo es  necesaria si  necesitamos
+  conocer su valor.
+
+:: Dividir y Multiplicar enteros (positivos) por potencias de 2
+:= Aunque existe [[shr]] y [[shl]] y son más rápidos, mejor que lo optimice  el
+  compilador por sí mismo.  Estos operadores no  hacen comprobación de rango  y
+  con negativos no funciona.
+
+:: Potencias con exponente entero
+:= Existe [[IntPower()]]. Si el exponente es 2: usar multiplicación.

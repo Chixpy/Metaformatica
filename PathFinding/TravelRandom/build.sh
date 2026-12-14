@@ -6,7 +6,7 @@ mkdir -p bin
 mkdir -p ../../0Common/lib
 
 cd src
-fpc @fpMeta.cfg TravelRandom.pas $@
+fpc @FPCArgs.fpc TravelRandom.pas $@
 ERRCOMP=$?
 
 popd > /dev/null

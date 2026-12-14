@@ -7,8 +7,7 @@ mkdir bin > nul
 mkdir ..\..\0Common\lib > nul
 
 cd src
-echo Compilando StarField...
-fpc @fpMeta.cfg StarField.pas %*
+fpc @FPCArgs.fpc StarField.pas %*
 set "ERRCOMP=!ERRORLEVEL!"
 
 popd

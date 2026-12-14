@@ -6,7 +6,7 @@ mkdir -p bin
 mkdir -p ../../0Common/lib
 
 cd src
-fpc @fpMeta.cfg Mitosis.pas $@
+fpc @FPCArgs.fpc Mitosis.pas $@
 ERRCOMP=$?
 
 popd > /dev/null

@@ -1,0 +1,254 @@
+===============================================================================
+                                  Variables
+===============================================================================
+
+Tan simple y tan difícil como elegir el nombre y tipo de una variable.
+
+Esto  incluye campos  de  registros,  propiedades  de clases  y  parámetros  de
+métodos. En  el nombrado  de las  misma, se  incluye también  incisos sobre  el
+nombre de los tipos y valores de un tipo enumerado.
+
+==                 ==                 ==                 ==                  ==
+                            Nombre de las variables
+===============================================================================
+
+En el nombrado de  variables es bastante normal aproximarse  a lo que se  suele
+recomendar en las guías  de estilo de  Borland o FPC con  solo mirar código  ya
+existente. Independientemente  de si  se sigue  una guía  de estilo,  o no,  es
+conveniente ser consistente en el sistema usado a lo largo todo el código.
+
+De forma general es recomendable:
+
+· Mantener de forma consistente  el nombre de  las variables, aunque en  Pascal
+  no se diferencie entre mayúsculas y  minúsculas. Esto hace que las  variables
+  en Pascal sean más largas mientras que otros lenguajes aprovechan para  poder
+  diferenciar  entre tipos  y  variables  con  el mismo  nombre  cambiando  una
+  mayúscula.
+
+· Usar nombres descriptivos,  aunque no muy  largos, mientras  se lidia con  no
+  colisionar  con palabras  clave,  métodos  comunes  de Pascal  o  nombres  de
+  propiedades de las clases (y programar  en español tiene algunas ventajas  al
+  respecto).
+
+· Poder conocer el tipo (entero,  flotante, etc.), uso ([[format]],  //regex//,
+  contador, acumulador,  etc) o  procedencia  de la  variable (variable  común,
+  parámetro, etc.) dependiendo  de la situación. Normalmente  se suele usar  un
+  prefijo para  identificarlos, llamándose este  sistema //Notación  Húngara//.
+  Sin embargo, **esto  no es habitual  en propiedades** de  clases o campos  de
+  //record//s.
+
+== == == == Nombre habituales == == == ==
+
+Aparte de las  recomendaciones más usadas, existen  algunos nombre de  variable
+muy habituales:
+
+:: Count
+:= Entero
+:= En classes o  //record//, cantidad de elementos  que contiene si  representa
+  algún tipo de lista. Si está compuesto por varias se usa como sufijo de  para
+  cada una.
+:= Como párametro  de  método, cantidad  de  elementos con  los  que tiene  que
+  interactuar el método en  una lista. También  es habitual que sea  [[aCount]]
+  porque colisiona con el nombre de la clase a la que pertence.
+:= En otro lenguajes suele ser más  habitual usar [[Length]] (que en Pascal  se
+  usa para los métodos para obtener el tamaño de los //array//) o [[Len]].
+
+:: i, j, k, ...
+:= Entero
+:= Contador que se incremeta unitariamente en una iteración. Sobre todo  cuando
+  se usa  con el significado  de ser  un índice  o posición. Si  se usa  varios
+  contadores de forma simultánea se suelen usar las siguiente letras.
+:= También se pueden ver siendo usados para acumuladores o sumas parciales  por
+  su similitud al concepto de contador.
+
+:: [a]Pos
+:= Entero
+:= Posición  dentro  de  una  lista   o  una  //String//.  El  nombre   [[Pos]]
+  normalmente colisiona con la función del  mismo nombre y es habitual que  las
+  listas tengan también un método llamado de esa forma.
+:= Por dicha razón, se le  suele poner el prefijo [[a~]]  a no ser que ser  que
+  se use un nombre más específico como [[ItemPos]].
+:= En otros lenguajes es más común usar nombres como [[index]] o [[idx]].
+
+:: Temp
+:= Variable temporal que realmente no debería llamarse así, a no ser que  tenga
+  multiples propósitos en su ámbito.
+:= Sería recomendable que tenga un prefijo de tipo, o que sea un prefijo en  sí
+  misma del nombre de otra variable.
+
+:: [a]Value
+:= Parámetro habitual de los  métodos de escritura  de las propiedades, ya  que
+  //Lazarus// completa  y crea  dichas funciones  de forma  automática con  ese
+  parámetro.
+:= Otro uso común es  en métodos matemáticos  donde se obtienen sus  resultados
+  sin necesitar tener una unidad definida para ese valor.
+
+:: X, Y, Z
+:= Número
+:= Indican una coordenada. Usados tando como índice, contador o acumulador.
+
+== == == == Compuestos == == == ==
+
+Los  nombres  de las  variables  si  están  compuesto por  varias  palabras  es
+habitual usar  el denominado  //CamelCase//  para destacarlas  a diferencia  de
+otros lenguajes que usan [[_]].
+
+El orden realmente  no importa, aunque  suele preferirse  que la propiedad  que
+guarda  vaya  después  de  quién  la  contiene.  Es  decir,  se  prefiere  usar
+[[PointX]] en  vez de  [[XPoint]] para  referirnos a  la posición  //X// de  un
+//Punto//, las segunda se podría interpretar  como el //Punto// del //eje  X//.
+Nada  impide  realizar  la  lectura  inversa,  tan  solo  es  mejor  mantenerse
+consistente.
+
+Las variables nombradas de esta forma pueden tener además infijos indicando  su
+tipo o uso.
+
+== == == == Infijos == == == ==
+
+Además de  los nombres más  habituales también  se suelen usar  infijos en  los
+nombres de las  variables para identificar  su uso  o tipo. A  su vez se  puede
+combinar entre sí varios.
+
+La identificación del tipo es más habitual con el uso de componentes  visuales:
+Tener un [[TEdit]]  donde escribir un  nombre llamado  [[eNombre]], junto a  un
+[[TLabel]]  llamado  [[lNombre]]  metidos   àmbos  en  un  [[TPanel]]   llamado
+[[pNombre]], &c. e incluso se  pueden usar prefijos más largos:  [[edtNombre]],
+[[lblNombre]] y [[pnlNombre]] respectivamente.
+
+Esto no es exclusivo del uso de componentes visuales.
+
+:: a~
+:= Prefijo básico para  variables y parámetros  susceptibles de colisionar  con
+  nombres de métodos u otras variables de mayor visibilidad.
+:= Se puede interpretar como el artículo //un//
+
+:: f~
+:= //Float// o tipo de número flotante de forma general.
+:= Algunas veces se refiere de forma específica a //Single// o un alias.
+
+:: i~
+:= //Integer// u otro tipo de entero.
+
+:: k~
+:= Realmente no es una variable sino una constante. Tras la //k// puede que  se
+  tenga otro prefijo indicando su tipo.
+
+:: [k]rs
+:= //Resource string//, la //k//  refuerza la idea de  que se le considera  una
+  constante.
+
+:: s[tr]~
+:= //String//
+
+:: ~s
+:= Realmente sería escribir  el nombre en  plural. Indica que  se trata de  una
+  lista o //array//.
+
+== == == Tipos
+
+Aunque el  documento trata  sobre nombres de  __variables__, vamos  a hacer  un
+inciso con los  nombre de  los __tipos__ ya  que también  es habitual que  usen
+prefijos.
+
+Los sufijos  son algo  menos habituales, y  si se  usan, se  suele mantener  un
+prefijo de tipo.
+
+``pas
+  TUnRecord = record;
+
+  PUnRecord = ^TUnRecord;
+  TUnRecordPointer = ^TUnRecord;
+  TUnRecordArray = array of TUnRecord;
+
+  cUnaClase = class;
+
+  PUnaClase = ^cUnaClase;
+  TUnaClasePointer = ^cUnaClase;
+  TUnaClaseArray = array of cUnaClase;
+``
+
+:: ~Array, ~Arr, ~DynArray o ~DynArr
+:= El tipo es un array. Evidentemente, [[Dyn]] indica que es un array  dinámico
+  específicamente, pero también puede  ser dinámico si  no tiene [[Dyn]] en  el
+  nombre.
+
+:: c~
+:= El tipo de dato es una clase.
+
+:: ~Class
+:= El tipo es un [[class of <Clase>]], el tipo es un tipo de clases.
+
+:: e~
+:= Poco común para tipos enumerados.
+
+:: i~ (I~)
+:= Interfaz.
+
+:: ~List
+:= El tipo es una lista de cualquier tipo (//arrays// incluidos).
+
+:: P~ o ~Pointer
+:= El tipo de dato es un puntero tipado.
+
+  Aunque es  muy habitual  usar [[P~]] tiene  la desventaja  de entorpecer  el
+  nombrado de una variable de este tipo, ya que suele usarse el prefijo  [[p~]]
+  en esas variables.
+
+  Por tanto, es más recomenble usar [[t~Pointer]] para estos tipos.
+
+:: r~
+:= Muy poco habitual, para los //record//.
+
+:: T~
+:= Prefijo usado  por  la inmensa  mayoría  de tipos  de  la librerías  de  FPC
+  independientemente del tipo de dato que se trate.
+:= Por tanto  es el  prefijo estándar para  cualquer tipo  de dato  y el  usado
+  habitualmente si no se usan los otros prefijos.
+:=  A  excepción de  los  //record//  y  enumerados, debería  tener  un  sufijo
+  [[~Array]], [[~Pointer]], [[~Class]], &c.
+
+== == == Nombres de valores de enumerados
+
+El tipo  enumerado además  de su  propio  nombre hay  que nombrar  cada uno  de
+valores. La forma más común es que  ponerles como prefijo de dos o tres  letras
+que referencien al nombre del propio tipo. Ejemplo:
+
+``pas
+TGameState = (gstAttract, gstMenu, gstPlaying, [...]);
+TTextAligment = (taRight, taCenter, [...]);
+``
+
+==                 ==                 ==                 ==                  ==
+                         Tipos de Variables Numéricas
+===============================================================================
+
+Pascal tiene  distintos  tipos de  variables numéricas,  de  distinto tamaño  y
+muchas veces puede ser difícil decidirse por cual usar en casos donde se  tiene
+libertad  de  elegir.  Una  de  las   cosas  que  se  deberían  minimizar   las
+conversiones implícitas entre tipos.
+
+Por tanto,  si se  requiere un  tipo específico  para algún  método, paquete  o
+librería hay  que procurar usarlo  para las  variables que vayan  a usarse  con
+ellos si es posible dentro de ámbito.
+
+Por  su parte,  además  de  los tipos  habituales  en  todos los  lenguajes  de
+programación, Pascal tiene  un tres de  tipos básicos  genéricos que se  pueden
+interpretar como //el formato no importa//. Si se posee la libertad de elegir
+
+:: Integer
+:= Entero con signo. Antiguamente de 16 bits y en la actualidad de 32 bits.
+:= Usado muy a menudo  también en situaciones donde  un entero sin signo  sería
+  mejor  elección y  el  rango  de valores  no  debería  ser un  problema  (por
+  ejemplo, el tamaño y posiciones de lista).
+
+:: Cardinal
+:= Entero sin signo. Al igual que //Integer//, actualizado a 32 bits.
+:= Casi no usado, y se suele usar //Integer// para evitar posibles errores  con
+  la resta y poder usar -1 como valor erróneo (sin hacer saltar una  excepción)
+  en vez de reservar un contra intuitivo //$FFFFFFFF// para dicha situación.
+
+:: Real
+:= Tipo  para números  de  coma flotante.  Actualmente  se corresponde  con  un
+  //Double//.
+:= Curiosamente,  inicialmente   era   un  formato   propio   (¿de  20   bits?)
+  incompatible de por sí con los procesadores.

@@ -8,7 +8,7 @@ mkdir ..\..\0Common\lib > nul
 
 cd src
 echo Compilando TravelLexOrd...
-fpc @fpMeta.cfg TravelLexOrd.pas %*
+fpc @FPCArgs.fpc TravelLexOrd.pas %*
 set "ERRCOMP=!ERRORLEVEL!"
 
 popd

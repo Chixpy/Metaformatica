@@ -37,17 +37,11 @@ begin
     'https://github.com/Chixpy');
   SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_TYPE_STRING, 'application');
 
-  SDLEng := cMainEng.Create(ChangeFileExt(ProgName, ''), IniName, False);
+  SDLEng := cMainEng.Create(False, ChangeFileExt(ProgName, ''),
+    kWidth, kHeight, kScale, kFullScreen, kRender);
   try
-    // Create an initial config
-    if not FileExists(IniName) then
-    begin
-      SDLEng.Config.Width := kWidth;
-      SDLEng.Config.Height := kHeight;
-      SDLEng.Config.Scale := kScale;
-      SDLEng.Config.FullScreen := kFullScreen;
-      SDLEng.Config.Render := kRender;
-    end;
+    // Override defaults with the config file, if it exists.
+    SDLEng.Config.LoadFromFile(IniName);
 
     SDLEng.Init;
     SDLEng.Run;

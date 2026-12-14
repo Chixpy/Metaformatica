@@ -1,0 +1,375 @@
+===============================================================================
+                               Proyecciones 3D
+===============================================================================
+
+==                 ==                 ==                 ==                  ==
+                       Introducción a la Proyección 3D
+===============================================================================
+
+Existen  numerosas formas  de  representar puntos,  o  vértices en  el  espacio
+tridimensional  y  las   aristas  que  los  unen,   para  conformar  la   malla
+(//Wireframe//) de objetos 3D.
+
+Estas formas  de representación  se basan  en  calcular cómo  se proyectan  los
+puntos del espacio 3D sobre un plano 2D representado por la pantalla o  ventana
+de  la aplicación.  Existen  otras  técnicas  avanzadas basadas  en  principios
+distintos, como el trazado de rayos (//Raytracing//) o radiosidad, entre otros.
+
+== == == == Adaptación a Coordenadas de Pantalla== == == ==
+
+Los puntos 2D  resultantes de las proyecciones  geométricas deben adaptarse  al
+sistema de coordenadas del dispositivo de salida:
+
+# **Desplazamiento del origen**: Se debe sumar  el punto dónde se desea  ubicar
+  el origen de coordenadas de la escena en la pantalla (𝑋₀, 𝑌₀).
+
+# **Inversión del eje  vertical**: En la  mayoría de los  entornos gráficos  2D
+  (como SDL), el eje 𝑌 comienza en 0 en la parte superior crece hacia abajo,  a
+  diferencia del sistema  cartesiano matemático estándar donde  el eje 𝑌  crece
+  hacia arriba.
+
+Si (𝑋𝑝, 𝑌𝑝)  son las  coordenadas proyectadas en  el plano  2D matemático,  las
+coordenadas finales en pantalla (𝑋𝑓, 𝑌𝑓) se calculan como:
+
+``{{pascal}}
+Xf := X0 + Xp;
+Yf := Y0 - Yp;
+``
+
+De  forma  teórica   se  tiene  que   aplicar  una   matrix  de  proyección   o
+representación a las matrices de transformación,  blah, blah, ... esto es  otro
+tema.
+
+== == == == Convención de Ejes Coordenados == == == ==
+
+Una de las  primeras cosas que  hay que definir  es la convención  que se va  a
+usar para los  ejes de coordenadas. Ya  que dependiendo del  ámbito se usan  de
+forma diferente y en informática realmente  se pueden ver todas dependiendo  de
+la finalidad del programa. Si nos ceñimos al ámbito exclusivamente  informático
+(infografía) los más habituales son:
+
+:: Infografía clásica
+:= 𝑋 representa el eje horizontal con positivo a la derecha, 𝑌 el eje  vertical
+  con positivo hacia arriba y 𝑍 la  profundidad con positivo hacia el fondo  de
+  la pantalla.
+
+:: Convención matemática y estándar moderno (Mano Derecha)
+:= Para  cumplir  poder  cumplir  con  la  propiedad  del  producto   vectorial
+  𝚤⃗ × 𝚥⃗ = 𝑘⃗. Si el  eje 𝑋 va a  la derecha y  el eje 𝑌 hacia  arriba, el eje  𝑍
+  tiene que ser positivo hacia afuera de la pantalla (hacia la cámara).
+
+Así  que  para evitar  errores  de  signo  en  las operaciones,  se  tomará  la
+convección moderna con  la 𝑍 negativa  hacia el  fondo. Otra posibles  opciones
+compatibles con el producto vectorial son:
+
+· Intercambiar 𝑌 y 𝑍 (𝑍 la altura  con positivo hacia arriba, 𝑌 la  profundidad
+  con positivo hacia el fondo). Este es el sistema usado en CAD y arquitectura.
+
+· Hacer que 𝑌 crezca hacia abajo y  por tanto el producto vectorial hace que  𝑍
+  crezca hacia  adelante. Aunque  no se  necesite  tampoco la  inversión de  la
+  coordenada 𝑌 para mostrarla es muy poco común que se use.
+
+En resumen, se usará la siguiente convención:
+
+· +𝑋: Eje horizontal hacia la derecha.
+· +𝑌: Eje vertical hacia arriba.
+· +𝑍: Profundidad hacia la cámara.
+
+==                 ==                 ==                 ==                  ==
+                     Proyecciones Paralelas o Cilíndricas
+===============================================================================
+
+En las proyecciones paralelas, los rayos  o líneas de proyección son  paralelos
+entre sí. Como consecuencia, las líneas que  son paralelas en el espacio 3D  se
+mantienen estrictamente paralelas en la proyección 2D.
+
+No aplican una corrección de perspectiva realista para simular la lejanía  (los
+objetos no disminuyen su tamaño con la distancia), pero son fundamentales  para
+conocer dimensiones, proporciones y mantener escalas exactas de los objetos.
+
+== == == == Proyecciones Ortogonales o Rectangulares == == == ==
+
+Son aquellas  donde los  rayos de proyección  son perpendiculares  al plano  de
+proyección.
+
+== == == Perspectiva Diédrica (Vistas)
+
+Representan las  vistas técnicas  tradicionales.  Es habitual  mostrar tres  de
+estas  vistas  simultáneamente.  Cada  vista  tiene  su  contrapuesta;  si   la
+representación se  limita  a mallas  (//Wireframe//  sin eliminación  de  caras
+ocultas), cambiar a la vista opuesta equivale simplemente a invertir un eje  de
+proyección.
+
+Son las proyecciones  más sencillas  de computar, ya  que únicamente  requieren
+ignorar una de las coordenadas 3D e igualar las otras dos al plano 2D.
+
+==== Alzado (Vistas Frontal y Posterior) ====
+
+Se ignora la coordenada de profundidad 𝑍.
+
+``{{pascal}}
+// Frontal (Alzado)
+Xp := X; Yp := Y;
+// Posterior (Oculta/Invertida)
+Xp := -X; Yp := Y;
+``
+
+==== Perfil / Lateral (Vistas Izquierda y Derecha) ====
+
+Se ignora  la  coordenada horizontal  𝑋  y se  utiliza  la profundidad  𝑍  para
+proyectar sobre la horizontal de la pantalla.
+
+``{{pascal}}
+// Lateral Izquierda
+Xp := Z; Yp := Y;
+// Lateral Derecha
+Xp := -Z; Yp := Y;
+``
+
+==== Planta (Vistas Superior e Inferior) ====
+
+Se  ignora  la coordenada  vertical  𝑌  y  se  utiliza la  profundidad  𝑍  para
+proyectar sobre la vertical de la pantalla.
+
+``{{pascal}}
+// Superior (Planta):
+Xp := -X; Yp := -Z;
+// Inferior
+Xp := -X; Yp := Z;
+``
+
+== == == == Proyecciones Axonométricas == == == ==
+
+Los ejes 3D  se representan  proyectados en tres  direcciones distintas  dentro
+del plano 2D. Es habitual que el  eje vertical 𝑌 coincida verticalmente con  la
+proyección 2D,  variando la inclinación  de los  otros dos ejes  respecto a  la
+horizontal.
+
+Se aplican factores  de reducción  (o escalado) a  los ejes  en función de  los
+ángulos que forman entre ellos en el espacio.
+
+Siendo [[Alpha]]  el ángulo  entre los  ejes 𝑌 y  𝑍, [[Beta]]  entre 𝑋  y 𝑍,  y
+[[Gamma]] entre 𝑋 y 𝑌. Los coeficientes  de reducción 𝑅𝑥, 𝑅𝑦, 𝑅𝑧 para cada  eje
+se obtienen mediante:
+
+``{{pascal}}
+Rx := SqRt((-cos(Alpha)) / (cos(Beta) * cos(Gamma)));
+Ry := SqRt((-cos(Beta)) / (cos(Gamma) * cos(Alpha)));
+Rz := SqRt((-cos(Gamma)) / (cos(Alpha) * cos(Beta)));
+``
+
+Sin embargo, suele ser habitual usar unos coeficientes fijos, establecidos  por
+normativa  o  legalmente  aunque  no   se  correspondan  con  los  que   serían
+matemáticamente correctos.
+
+== == == Perspectiva Isométrica (Filmation)
+
+Los tres ejes  forman el  mismo ángulo entre  sí (120º).  Al ser simétrica,  se
+aplica la  misma  escala en  todos  los ejes  y  generalmente se  utilizan  las
+medidas reales sin reducción.
+
+Para una proyección isométrica  estándar con el eje  𝑌 coincidiendo con el  eje
+vertical 𝑌𝑝 de la proyección;  los ejes 𝑋 y 𝑍  están a 30º sobre la  horizontal
+(30º = 𝜋 / 6):
+
+``{{pascal}}
+Xp := (X - Z) * 0.8660254; // cos(30º) ≈ 0.8660254
+Yp := Y + (X - Z) * 0.5;   // sin(30º) = 0.5
+``
+
+== == == Perspectiva Dimétrica
+
+Dos de los ángulos entre ejes son iguales, por lo que dos de los ejes comparten
+la misma escala de reducción (𝑅𝑦 = 1 ≠ 𝑅𝑥 = 𝑅𝑧).
+
+Siendo [[Alpha]]  y [[Beta]]  los ángulos  de  inclinación de  los ejes  𝑋 y  𝑍
+__respecto a la horizontal__, y los ejes 𝑌 coinciden:
+
+``{{pascal}}
+Xp := X * Rx * cos(Alpha) - Z * Rz * cos(Beta);
+Yp := Y - X * Rx * sin(Alpha) + Z * Rz * sin(Beta);
+``
+
+== == == Perspectiva Trimétrica
+
+Los ejes forman tres ángulos distintos entre  sí, por lo que cada eje tiene  su
+propio factor de escala y dirección (𝑅𝑦 ≠ 𝑅𝑥 ≠ 𝑅𝑧):
+
+Siendo [[AngX]], [[AngY]] y [[AngZ]] los ángulos de inclinación de los ejes  𝑋,
+𝑌 y 𝑍 __respecto a la horizontal__:
+
+``{{pascal}}
+Xp := X * Rx * cos(AngX) + Y * Ry * cos(AngY) + Z * Rz * cos(AngZ) ;
+Yp := X * Rx * sin(AngX) + Y * Ry * sin(AngY) + Z * Rz * sin(AngZ) ;
+``
+
+Estas fórmulas pueden usarse como una generalización de las otras  perspectivas
+para poder calcular sus  las proyecciones en el caso  de que la orientación  de
+los ejes 𝑌 no coincidan.
+
+== == == == Proyecciones Oblicuas == == == ==
+
+Dos de los ejes proyectados forman un  ángulo de 90º entre sí, mientras que  el
+tercer eje  se proyecta  formando habitualmente  un ángulo  de 45º  o 135º.  Se
+diferencian de  la perspectiva dimétrica  en que  solo se aplica  un factor  de
+escala especial al eje inclinado.
+
+== == == Perspectiva Caballera
+
+Los ejes 𝑋 y 𝑌  forman un ángulo recto de 90º.  El eje 𝑍 se proyecta  inclinado
+con  un  ángulo   [[Alpha]]  y  se   debería  usar   un  factor  de   reducción
+𝑅𝑧 = 𝑡𝑎𝑛(-1 / 𝛼).
+
+``{{pascal}}
+Xp := X + Z * Rz * cos(Alpha);
+Yp := Y + Z * Rz * sin(Alpha);
+``
+
+Para el ángulo  estándar de  45º, aunque de  forma teórica  se debería usar  un
+factor  de reducción  de  𝑅𝑧 = 𝑡𝑎𝑛(-4 / 𝜋) ≈ 0,618…,  se  suele usar  de  forma
+práctica 0,5  por simplicidad  en los  cálculo. Además  con 45º  se cumple  que
+𝑠𝑖𝑛(45º) = 𝑐𝑜𝑠(45º) ≈ 0,7071…, pudiendo reducir los  cálculos usando una  única
+constante (y pudiendo precalcular la  multiplicación, aunque este documento  no
+está dedicado a este tipo de optimizaciones):
+
+``{{pascal}}
+Zp := Z * 0.3535:
+Xp := X + Zp;
+Yp := Y + Zp;
+``
+
+== == == Perspectiva Militar
+
+En esta perspectiva se utiliza el eje 𝑌  como altura. Los ejes 𝑋 y 𝑍 forman  un
+ángulo de  90º entre  sí en el  plano proyectado  y, de  forma habitual,  están
+rotados 45º respecto a la horizontal.
+
+Como factores de escala se usa 𝑅𝑥 = 𝑅𝑧 = 1, mientras que para la altura se  usa
+un factor 𝑅𝑦 = 0,5 para evitar un solapamiento excesivo de la altura.
+
+Siendo [[AngX]] y [[AngZ]] los  inclinaciones de los ejes  𝑋 y 𝑍 respecto a  la
+horizontal:
+
+``{{pascal}}
+Xp := X * Rx * cos(AngX) + Z * Rz * cos(AngZ);
+Yp := Y * Ry + X * Rx * sin(AngX) + Z * Rz * sin(AngZ);
+``
+
+==                 ==                 ==                 ==                  ==
+                       Proyecciones Cónicas o Centrales
+                          Perspectiva 3D Realista
+===============================================================================
+
+Representan la  escena  de una  forma más  fiel a  la  realidad visual  humana,
+haciendo que las líneas paralelas converjan en **puntos de fuga** a medida  que
+se alejan.
+
+El dibujo técnico tradicional distingue tres  métodos según los puntos de  fuga
+utilizados:
+
+:: Perspectiva Frontal (1 punto de fuga)
+:= El eje de profundidad 𝑍 converge en un punto de fuga, mientras que los  ejes
+  𝑋 y 𝑌 mantienen el paralelismo y perpendicularidad.
+
+:: Perspectiva Oblicua (2 puntos de fuga)
+:= Los ejes horizontal 𝑋 y de profundidad 𝑍 convergen hacia dos puntos de  fuga
+  en el horizonte, mientras que el eje vertical 𝑌 se mantiene paralelo.
+
+:: Perspectiva Aérea (3 puntos de fuga)
+:= Cada uno de los tres ejes (𝑋, 𝑌, 𝑍) converge en su propio punto de fuga.
+
+== == == == Cálculo Computacional de la Perspectiva == == == ==
+
+A diferencia  del dibujo  técnico manual  (donde los  puntos de  fuga se  fijan
+previamente en el lienzo), en computación gráfica la "aparición" de los  puntos
+de fuga  es una  consecuencia matemática  de la  posición y  orientación de  la
+cámara.
+
+La forma  básica  para proyectar  un  punto tridimensional  (𝑋, 𝑌, 𝑍)  mediante
+división de  perspectiva consiste en  dividir las  coordenadas 𝑋 e  𝑌 entre  la
+profundidad 𝑍.
+
+Dado que  en la  convención elegida el  eje +𝑍  apunta hacia  la cámara  (hacia
+afuera),  los objetos  visibles  delante  de  la cámara  tienen  coordenadas  𝑍
+negativas (𝑍 < 0). Por ello,  se divide entre  -𝑍 para mantener la  orientación
+correcta:
+
+``{{pascal}}
+Xp := X / -Z;
+Yp := Y / -Z;
+``
+
+== == == == Distancia Focal == == == ==
+
+Para dotar  de  mayor realismo  a  la representación  cónica,  se introduce  el
+concepto de **Distancia Focal** (//Focal Length//, 𝑓). Formalmente,  representa
+la  distancia física  entre  el  centro óptico  de  la  cámara  y el  plano  de
+proyección (o dicho de otro modo, la distancia del observador a la pantalla).
+
+Matemáticamente, actúa como  un factor de escala  que multiplica la  proyección
+cónica básica del punto:
+
+``{{pascal}}
+Xp := X * f / -Z;
+Yp := Y * f / -Z;
+
+``
+
+Como resultado directo, la distancia focal representa el **tamaño en  píxeles**
+de un segmento de una unidad de  longitud situado a una unidad de distancia  de
+la cámara.
+
+La distancia focal  podría ser  diferente para cada  eje (𝑓𝑥, 𝑓𝑦),  permitiendo
+corregir la relación de aspecto de  los píxeles (//Pixel Aspect Ratio//,  PAR).
+Si  se asume  una  relación  de aspecto  de  píxel  de  1:1, es  decir  píxeles
+cuadrados, ambas distancias focales coinciden (𝑓𝑥 = 𝑓𝑦 = 𝑓).
+
+== == == == Ángulo o Campo de Visión == == == ==
+
+Dado que definir la distancia focal  en píxeles puede resultar poco  intuitivo,
+suele utilizarse el **Ángulo o Campo  de Visión** (//Field of View//,  //FOV//)
+para calcularla. Representa la  apertura angular (en  grados) de la escena  que
+abarca la proyección o que "ve" la cámara.
+
+La relación  matemática entre la  distancia focal  [[f]] y el  campo de  visión
+[[FOV]] es:
+
+``{{pascal}}
+f := Tamaño / (2 * tan(FOV / 2))
+``
+
+[[Tamaño]] corresponde  al  ancho o  al  alto del  área  de visualización  para
+calcular 𝑓𝑥 o 𝑓𝑦 respectivamente.
+
+== == ==  Selección del FOV (Horizontal vs. Vertical)
+
+
+:: FOV Horizontal
+:= Tradicionalmente  se definía  un  FOV  horizontal  debido al  predominio  de
+  pantallas con relación de aspecto fija de 4:3.
+
+:: FOV Vertical
+:= Como las pantallas actuales presentan multitud de formatos  ultrapanorámicos
+  (//Widescreen//), es preferible fijar la distancia focal respecto a un  **FOV
+  vertical** (habitualmente  entre  50º y  60º),  adaptando el  FOV  horizontal
+  dinámicamente según la resolución y el  relación de aspecto física del de  la
+  pantalla.
+
+== == == == Valores más usados para FOV Vertical== == == ==
+
+Simplificando los cálculos para  un FOV vertical fijo  respecto a la altura  de
+la ventana ([[WinHeight]]):
+
+::FOV vertical = 50º
+:= [[f := WinHeight / (2 * tan(25º)); // Usar radianes]]
+:= [[f := WinHeight * 1.07225346]]
+
+:: FOV vertical = 60
+:= [[f := WinHeight / (2 * tan(30º)); // Usar radianes]]
+:= [[f := WinHeight * 0.866025404]]
+
+:: Distancia focal = WinHeight
+:= Usar la altura de  la ventana como distancia  focal es equivalente a un  FOV
+  vertical aproximadamente de 53.13
+:= [[f := WinHeight]]
+

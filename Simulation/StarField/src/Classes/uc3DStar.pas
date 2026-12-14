@@ -11,7 +11,7 @@ interface
 uses
   Generics.Collections, Math, CTypes, // RTL / SDL
   ucCHXSDL3Renderer,
-  utCHXVec3F; // CFloat version of TCHXVec3
+  utCHXVec3S;
 
 type
 
@@ -19,22 +19,22 @@ type
 
   c3DStar = class
   protected
-    FColor : TCHXVec3F; // if SDL3 unit is used: TSDL_FColor
+    FColor : TCHXVec3S;
     FRadius : CFloat;
 
-    procedure SetColor(const aValue : TCHXVec3F);
+    procedure SetColor(const aValue : TCHXVec3S);
     procedure SetRadius(const aValue : CFloat);
 
   public
-    CurrPos, PrevPos : TCHXVec3F;
+    CurrPos, PrevPos : TCHXVec3S;
     {< Current and projection position and radius.
      `Z` component stores radius.}
-    CurrProj, PrevProj : TCHXVec3F;
+    CurrProj, PrevProj : TCHXVec3S;
     {< Current and previous projection position and radius.
      `Z` component stores radius.}
 
     property Radius : CFloat read FRadius write SetRadius;
-    property Color : TCHXVec3F read FColor write SetColor;
+    property Color : TCHXVec3S read FColor write SetColor;
 
     constructor Create(const X : CFloat = 0; const Y : CFloat = 0;
       const Z : CFloat = 0);
@@ -71,7 +71,7 @@ type
 implementation
 
 { c3DStar }
-procedure c3DStar.SetColor(const aValue : TCHXVec3F);
+procedure c3DStar.SetColor(const aValue : TCHXVec3S);
 begin
   FColor.R := EnsureRange(aValue.R, 0, 1);
   FColor.G := EnsureRange(aValue.G, 0, 1);

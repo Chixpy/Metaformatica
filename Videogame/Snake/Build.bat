@@ -7,8 +7,7 @@ mkdir bin > nul
 mkdir ..\..\0Common\lib > nul
 
 cd src
-echo Compilando Snake...
-fpc @fpMeta.cfg Snake.pas %*
+fpc @FPCArgs.fpc Snake.pas %*
 set "ERRCOMP=!ERRORLEVEL!"
 
 popd

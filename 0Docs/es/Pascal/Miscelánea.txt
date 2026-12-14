@@ -1,0 +1,64 @@
+===============================================================================
+                                  Miscelánea
+===============================================================================
+
+<<{{Table}} Mejoras y recordatorios de código misceláneo
+!! Código
+!! Mejor
+!! Comentario
+--
+|| ``{{pascal}}
+A := TObject.Create;
+if Cond then
+begin
+  A.Free;
+  Exit;
+end;
+[...]
+A.Free;
+``
+|| ``{{pascal}}
+A := TObject.Create;
+try
+  if Cond then
+    Exit;
+  [...]
+finally
+  A.Free;
+end;
+``
+|| Exit ejecuta el bloque [[finally]].
+--
+|| [[if X <= (Count - 1) then]]
+|| [[if X < Count then]]
+|| En general, si se resta o suma 1 con [[<=]] o [[>=]].
+--
+|| [[Length(Array) - 1]]
+|| [[High(Array)]]
+|| Si  el   //array//   es  estático,   puede   que  no   comience   en  0,   y
+   [[Length(Array) - 1]] sería  totalmente erróneo. También  está [[Low]]  para
+   el índice más bajo del //array//.
+--
+|| ``{{pascal}}
+if X mod 2 = 1 then [...];
+if X and 1 = 1 then [...];
+etc.
+``
+|| [[if Odd(X) then [...]]]
+|| FPC ya tiene una función que comprueba la paridad de un valor.
+--
+|| ``{{pascal}}
+Result := X;
+Exit;
+``
+|| [[Exit(x);]]
+|| Exit puede tener como parámetro el valor de [[Result]].
+--
+|| [[X := Floor(Random * N)]]
+|| [[X := Random(N)]]
+|| Solo devuelve números enteros si se le pasa un parámetro. Rango //[0, N)//.
+--
+|| [[X := Floor(Random * N) + M]]
+|| [[X := RandomRange(N, N + M)]]
+|| Sería en el rango //[N, M)
+>>

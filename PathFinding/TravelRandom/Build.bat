@@ -8,7 +8,7 @@ mkdir ..\..\0Common\lib > nul
 
 cd src
 echo Compilando TravelRandom...
-fpc @fpMeta.cfg TravelRandom.pas %*
+fpc @FPCArgs.fpc TravelRandom.pas %*
 set "ERRCOMP=!ERRORLEVEL!"
 
 popd

@@ -1,0 +1,83 @@
+===============================================================================
+                                   Clases
+===============================================================================
+
+==                 ==                 ==                 ==                  ==
+                                Generalidades
+===============================================================================
+
+
+Cosas generales sobre las clases y  //record//s. Una de las primera  decisiones
+que hay  que tomar  es  si usar  una clase  o un  //record//  (avanzado) o  un
+//object//.
+
+· Una forma para decantarse inicialmente por uno u otro sería, aunque no de
+  forma definitiva:
+  · [[record]]: Es un simple contenedor de datos o un dato con el que se
+    pueden hacer operaciones con él y entre los del mismo tipo.
+  · [[class]]: Si se puede decir que representa un "ente" el cual hace cosas
+    por sí mismo
+· [[record]] debería usarse principalmente cuando se debe tener una estructura
+  en memoria definida de  orden y posición donde  se encuentran de los  campos.
+  Con [[{$MODESWITCH AdvancedRecords}]] se  le pueden  añadir métodos de  forma
+  muy similar a una clase.
+· Si contiene entre sus campos o propiedades otras clases de las cuales es
+  dueño, entonces mejor usar [[class]] porque simplifica su manejo mucho.
+· Si se necesita herencia o polimorfismo hay que usar [[class]].
+
+Aún así puede haber otros factores que requieran el uso de uno u otro.
+
+Desconozco los contextos donde [[object]] sea idóneo.
+
+===============================================================================
+                                   Classes
+===============================================================================
+
+== == == == Especialización de clases genéricas == == == ==
+
+Es  recomendable  especializar  en  un  tipo de  dato  y  no  en  una  variable
+directamente. Para poder alterar  las propiedades o métodos  se ha de hacer  en
+otro tipo de clase que herede de la especialización:
+
+``{{pascal}}
+cLoQueSeaGenList = specialize TFPGObjectList<LoQueSea>;
+cLoQueSeaList = class(cLoQueSeaGenList)
+  NuevaVar : Tipo;
+  procedure NuevoMetodo;
+end;
+``
+
+Para listas y mapas usar normalmente la  unidad [[FGL]], pero se ha de  valorar
+si [[Generics.Collections]] puede aportar algo adicional que sea de utilidad.
+
+== == == == Propiedades == == == ==
+
+La forma //correcta//  es usar siempre  propiedades ([[property]]) con  métodos
+//getter// y //setter//. Sin  embargo, la forma más común  en Pascal es que  el
+//getter//  sea realmente  leer  de la  variable  y  un método  //setter//  que
+comprueba si el nuevo valor es distinto del nuevo para cambiarla.
+
+La mayoría de  las veces  se usan así  gracias al  autocompletado, en el  fondo
+esto es verborreico; y es mucho  más simple **exponer la variable  directamente
+si el //getter// y el //setter// no hacen //algo//**.
+
+Dicho de otra manera, **usar propiedades si**:
+
+· Se necesite al menos el //getter// o //setter// por cualquier motivo: dar
+  formato, validar el valor, sea un atajo a la propiedad de un componente, etc.
+· Se quiera restringir el acceso a una variable para que sea de solo lectura o
+  solo  escritura.  Otra  opción  sería  usar  una  función  o   procedimiento,
+  respectivamente, para leer o escribir en  ella; esto depende de la  semántica
+  que se quiera dar.
+· Se use [[default]] para un array, y así poder acceder a sus elementos desde
+  la   clase    sin    tener   que    acceder   a    la    propiedad   en    sí
+  (``cClase.Items[x, y] -> cClase[x, y]``).
+
+También se tiene  a hacer  de solo lectura  a los  componente. Esti sólo  tiene
+sentido si no se quiere que se  pueda cambiar el componente por otra  instancia
+del mismo tipo. Que sean de solo  lectura no impide que dicho componente  pueda
+ser destruido y quedando la variable  apuntando a una dirección inválida.  Esto
+se puede extender a //array//s dinámicos y propiamente a punteros.
+
+Los //record//  tienen sus  peculiaridades si  se definen  como propiedades  no
+funcionando del todo como se espera.

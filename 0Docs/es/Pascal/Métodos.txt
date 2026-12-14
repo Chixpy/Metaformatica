@@ -1,0 +1,94 @@
+===============================================================================
+                                   Métodos
+                          Funciones y Procedimientos
+===============================================================================
+
+==                 ==                 ==                 ==                  ==
+                                Generalidades
+===============================================================================
+
+Cosas generales sobre las funciones y procedimientos (métodos en OOP):
+
+· Usar [[inline]] si son una sola línea o un par de ellas, sin condiciones ni
+  iteraciones (de todos modos FPC rechazaría hacerlo si las tuviera).
+
+· Cuando se hacen submétodos (métodos dentro de otros métodos) ponerlos antes
+  de la  declaración de  variables del  método  padre. Sin  embargo, está  bien
+  ponerlo después de la declaración de tipos de padre, si se necesita.
+
+· Intentar sobrecargar ([[overload]]) funciones similares que solo cambian el
+  número y tipo de los parámetros.
+
+· Recordar que se puede usar [[Exit(...)]] con el valor de [[Result]] que se
+  quiere devolver en una función.
+
+==                 ==                 ==                 ==                  ==
+                          Parámetros de los Métodos
+===============================================================================
+
+En Pascal los  parámetros de los métodos  son ciertamente particulares.  Pascal
+usa un sistema propio  para pasar parámetros a  los métodos diferente al  usado
+por el resto de lenguajes y sistemas, aunque  no importa a no ser que se  vayan
+a usar o crear librerías dinámicas externas (//.dll//, //.o//), teniéndose  que
+marcar con [[cdecl]].
+
+· Procurar usar [[var]], [[const]] y [[out]] (o ninguno) cuando sea aplicable.
+  Otra cosa diferente  es que el compilador  haga caso a  [[const]], ya que  le
+  cuesta lo mismo pasar un puntero a una variable que una copia de la variable.
+
+· Especialmente usar [[const]] con las [[String]], para que no se cree otra "copia".
+
+· Sin embargo, no abusar de const si es necesario modificar el valor para su
+  uso:
+
+  ``{{pascal}}
+  procedure LoQueSea(const aStr: String);
+  var
+    TempStr
+  begin
+    TempStr := Trim(LowerCase(aStr));
+  [...]
+  ``
+
+  Entonces más simple usar:
+
+  ``{{pascal}}
+  procedure LoQueSea(aStr: String);
+  begin
+  aStr := Trim(LowerCase(aStr));
+  [...]
+  ``
+
+  De forma general también se puede aplicar cualquier otro tipo de variable.
+
+· Para los //record// lo ideal sería usar [[var]]. Pero esto implica la
+  necesidad de que el  parámetro sea una variable  de la función. Sin  embargo,
+  es común  usar  funciones que  devuelven un  //record//  como resultado  como
+  parámetro ([[Rect]],  [[Point]]) que  no se pueden  usar si  el parámetro  es
+  [[var]], por tanto mejor usar [[const]]. Obviamente se ha de usar [[var]]  si
+  el //record// de ese parámetro se quiere devolver modificado.
+
+· Los //array// se comportan como los //record// con particularidades si son
+  estáticos, dinámicos  o  se declaran  parámetros  abiertos. Sin  embargo,  al
+  poder tener potencialmente un tamaño mucho mayor suele ser recomendable  usar
+  siempre [[var]] aunque no se vayan  a modificar para obligar al compilador  a
+  que no realice una copia de todos los datos para pasarlo al método. Se  puede
+  probar a usar [[const]].
+
+· Clases y Punteros (y posiblemente arrays dinámicos): [[const]] indica al
+  compilador que pase un puntero a  otro puntero hacia los datos y  seguramente
+  el compilador lo ignorará correctamente.
+
+- Realmente el compilador decide en última instancia, se le puede obligar un
+  poco más con [[strict const]] y aún así no hacer caso porque cuesta lo  mismo
+  pasar al método una copia del valor que un puntero con la referencia al dato.
+
+· Existe una directiva de compilado [[{$AUTOCONST ON}]] que indica al
+  compilador que intente pasar por referencia todos los parámetros pasados  por
+  valor. Aunque es mejor especificarlo en los propios parámetros.
+
+Si una función va a devolver  valores por parámetro ([[var]] u [[out]])  además
+de su  resultado, entonces es  mejor usar  [[procedure]] y que  todos sean  por
+parámetro. A  no ser  que sea  un resultado  de  error y  es mejor  que sea  el
+[[Result]] de la  función (algunas  funciones antiguas de  Pascal devuelven  el
+código de error por parámetro, [[Val()]] por ejemplo).
