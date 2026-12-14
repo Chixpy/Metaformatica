@@ -1,0 +1,40 @@
+# FPC configuration for PermNarayanaPandita
+#
+# Use "fpc @FPCArgs.fpc -dRELEASE <file>" for optimized executable
+
+# Unit search
+# "*" means all subdirs, but not itself
+-Fu./*
+
+# Output directory for the executable
+-FE../bin
+
+# lib dir (*.ppu, *.o)
+-FU../../../0Common/lib
+
+# Compilation modes
+
+#IFDEF RELEASE
+  #WRITE Compiling RELEASE Version
+  # Optimization level 3
+  -O3
+  -Xs
+  # Smartlinking
+  -CX
+  -XX
+#ELSE
+  #WRITE Compiling DEBUG Version
+  # Optimization level 1 (debug frienly)
+  -O1
+  # No heaptrc (-gh): its dump would pollute the console output.
+  # Use line info unit to show more info for backtraces
+  -gl
+  # IOCheck, Overflow, Range, Stack checks.
+  -Ciort
+#ENDIF
+
+# Allow Goto, C-Operators, C-Vars.
+-Scg
+
+# Inline: Activated always but recommended to use {$inline ON} inside files.
+-Si

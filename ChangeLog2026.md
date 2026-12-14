@@ -1,8 +1,24 @@
 # ChangeLog 2026
 
+## 2026-12-14 18:56
+
+Add Algorithm/PermNarayanaPandita permutation visualizer.
+
+### `Algorithm/PermNarayanaPandita/`
+
+- New console mini project that visualizes the lexicographic permutation
+  algorithm (Narayana Pandita), inspired by CTC #035.2 but not a port of it.
+- Options: output file, permutations only, cyclic/inverse filters, UTF-8
+  arrows, ANSI color, paging and abort.
+- Own `FPCArgs.fpc` without SDL3/CHXPas paths and without heaptrc.
+
+### `ChangeLog2026.md`
+
+- Fix the heading of the previous changelog entry.
+
 ## 2026-12-14 02:35
 
-# Replace CHXPas SDL3Engine with CHXSDL3Engine and update projects.
+Replace CHXPas SDL3Engine with CHXSDL3Engine and update projects.
 
 ### Submodules and build
 
